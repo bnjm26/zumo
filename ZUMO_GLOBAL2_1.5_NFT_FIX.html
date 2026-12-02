@@ -1,0 +1,1222 @@
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111711">
+<title>ZUMO GLOBAL2 1.5</title>
+<style>
+:root{--bg:#101510;--panel:#192119;--panel2:#202b20;--line:#30402e;--lime:#c5f36a;--muted:#9cab98;--white:#f4f7ef;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1180px;margin:auto;padding:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 22px}
+.logo{font-size:27px;font-weight:950;letter-spacing:1px;color:var(--lime)}.logo span{color:white}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+nav,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+nav{padding:12px;height:max-content;position:sticky;top:12px}
+.navbtn{display:flex;width:100%;align-items:center;gap:11px;text-align:left;background:transparent;border:0;color:var(--muted);padding:12px;border-radius:11px;margin:2px 0}
+.navbtn.active,.navbtn:hover{background:var(--panel2);color:var(--lime)}
+main{min-width:0}.page{display:none}.page.active{display:block}
+h1{font-size:clamp(27px,5vw,42px);margin:4px 0 8px;letter-spacing:-1px}h2{font-size:20px;margin:0 0 14px}
+.sub{color:var(--muted);margin:0 0 22px}.hero{padding:25px;background:linear-gradient(125deg,#253723,#172119 70%);border:1px solid #435c35;border-radius:20px;margin-bottom:17px}
+.hero h1{color:var(--lime)}.hero p{color:#d1dec9;max-width:550px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{padding:18px;margin-bottom:14px}
+.action{background:var(--lime);color:#172015;border:0;border-radius:11px;padding:11px 15px;font-weight:800}
+.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.danger{background:#482626;color:#ffdada;border:1px solid #784040;border-radius:10px;padding:9px 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted)}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#2a3924;color:var(--lime);font-size:11px;font-weight:800}
+input,textarea,select{width:100%;background:#111a12;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 12px;outline:none}
+label{font-size:13px;color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}
+footer{color:#72806e;text-align:center;padding:22px;font-size:12px}
+.mobilebar{display:none}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:720px){.shell{padding:12px}.layout{display:block}nav{display:none}.mobilebar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;position:sticky;bottom:8px;z-index:5;background:#1a241b;border:1px solid var(--line);padding:7px;border-radius:16px;margin-top:12px;box-shadow:0 8px 30px #0008}.mobilebar button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 1px;border-radius:9px}.mobilebar button.active{background:#2b3a25;color:var(--lime)}.stats{grid-template-columns:repeat(3,1fr);gap:7px}.stat{padding:11px}.stat strong{font-size:21px}.grid2{grid-template-columns:1fr}.hero{padding:19px}}
+
+/* ZUMO 1.3 + 1.3.1 */
+button,.navbtn,.mobilebar button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#zmcCoin{touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s ease,filter .12s ease}
+#zmcCoin:active{transform:scale(.92) rotate(-5deg);filter:brightness(1.18)}
+.coin-pop{animation:coinPop .22s ease}
+@keyframes coinPop{0%{transform:scale(1)}45%{transform:scale(1.13) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-48px) scale(1.1)}}
+.coin-float{position:absolute;left:50%;top:15%;pointer-events:none;color:#d7ff83;font-weight:950;text-shadow:0 2px 12px #9be34b;animation:floatUp .7s ease forwards}
+.clicker-wrap{position:relative;overflow:hidden}
+.version-pill{border-color:#688c42;color:var(--lime)}
+.section-kicker{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:900}
+.shop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.shop-tab{border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:9px 13px;border-radius:999px}
+.shop-tab.active{background:var(--lime);color:#172015;border-color:var(--lime);font-weight:900}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product-card{background:linear-gradient(145deg,#202c20,#141c15);border:1px solid var(--line);border-radius:17px;padding:14px;min-width:0}
+.product-visual{height:116px;border-radius:13px;background:radial-gradient(circle at 50% 20%,#435b32,#182319 70%);display:flex;align-items:center;justify-content:center;margin-bottom:12px;overflow:hidden}
+.wallet-art{width:130px;height:78px;border-radius:17px;background:linear-gradient(135deg,#344a2c,#101710);border:1px solid #8aaa55;box-shadow:0 12px 24px #0008;position:relative;display:flex;align-items:center;justify-content:center;color:#d7ff83;font-weight:950;letter-spacing:1px}
+.wallet-art:before{content:"";position:absolute;right:0;top:16px;width:24px;height:16px;background:#9cc85a;border-radius:5px 0 0 5px}
+.wallet-art.lime{background:linear-gradient(135deg,#a6df50,#263c19);color:#14210d}.wallet-art.neon{background:linear-gradient(135deg,#a8ff43,#193d1e);box-shadow:0 0 28px #a8ff4355}.wallet-art.elite{background:linear-gradient(135deg,#e5e9dc,#657268,#1a241d);color:#f8fff0}.wallet-art.prism{background:linear-gradient(120deg,#b8ff83,#83d7d0,#d6baff,#f4e6a6);color:#172015}
+.card-art{width:142px;height:88px;border-radius:13px;background:linear-gradient(135deg,#263c28,#080d09);border:1px solid #83aa4b;box-shadow:0 12px 24px #0008;padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:#eaffc9;font-size:10px;letter-spacing:1px}
+.card-art strong{font-size:14px}.card-art.lime{background:linear-gradient(135deg,#9fe34b,#203d1c);color:#13200e}.card-art.black{background:linear-gradient(135deg,#525a57,#090d0b,#28352c)}.card-art.gold{background:linear-gradient(135deg,#f4d77d,#8a641d,#33250e);color:#fff2c4}.card-art.prism{background:linear-gradient(120deg,#b8ff83,#83d7d0,#d6baff,#f4e6a6);color:#172015}
+.zumi{--zumi:#b8ed64;--zumi-dark:#385321;width:76px;height:76px;border-radius:44% 48% 45% 45%;background:radial-gradient(circle at 35% 25%,#e7ffb1,var(--zumi) 42%,var(--zumi-dark));border:3px solid var(--zumi);box-shadow:0 0 22px #9be34b55,inset 0 -8px 12px #0005;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-shrink:0}
+.zumi:before,.zumi:after{content:"";position:absolute;top:-13px;width:24px;height:28px;background:var(--zumi);border:3px solid var(--zumi);border-bottom:0;border-radius:90% 10% 0 0;z-index:0}
+.zumi:before{left:8px;transform:rotate(-28deg)}.zumi:after{right:8px;transform:rotate(28deg) scaleX(-1)}
+.zumi-eye{width:10px;height:15px;border-radius:50%;background:#f8fff0;box-shadow:0 0 9px #fff;z-index:1}
+.zumi.small{width:25px;height:25px;border-width:1px;gap:4px;vertical-align:middle;box-shadow:0 0 9px #9be34b55}
+.zumi.small:before,.zumi.small:after{top:-5px;width:8px;height:9px;border-width:1px}.zumi.small:before{left:3px}.zumi.small:after{right:3px}.zumi.small .zumi-eye{width:3px;height:5px}
+.zumi.large{width:116px;height:116px;gap:17px}.zumi.large .zumi-eye{width:15px;height:21px}
+.zumi.gold{--zumi:#ffd45c;--zumi-dark:#97651b}.zumi.blue{--zumi:#73d9ff;--zumi-dark:#185b83}.zumi.purple{--zumi:#c59aff;--zumi-dark:#56348a}.zumi.red{--zumi:#ff8b80;--zumi-dark:#8b302b}.zumi.platinum{--zumi:#e5f0f4;--zumi-dark:#758b99}
+.zumi-card{cursor:default;transition:transform .15s,border-color .15s}.zumi-open-btn{position:relative;z-index:2;pointer-events:auto}.zumi-card:active{transform:scale(.98)}
+.nick-line{display:inline-flex;align-items:center;gap:7px}
+
+.profile-nameplate{padding:14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#202c20,#141c15);transition:border-color .2s,box-shadow .2s,background .2s}
+.profile-nameplate.style-lime{border:2px solid #a8ed4c;background:linear-gradient(135deg,#304b22,#172319);box-shadow:0 0 22px #a8ed4c35}
+.profile-nameplate.badge-spark{background-image:radial-gradient(circle at 90% 15%,#f8d97825,transparent 35%),linear-gradient(145deg,#202c20,#141c15)}
+.profile-title{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:linear-gradient(120deg,#d5b45c,#fff0b0,#98702c);color:#241b08;font-size:10px;font-weight:950;letter-spacing:.7px}
+.profile-badge{display:inline-flex;align-items:center;gap:5px;color:#e8efff;font-size:11px;font-weight:800}
+.verified-check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2788ff;color:white;font-size:13px;font-weight:1000;line-height:1;box-shadow:0 0 0 2px #2788ff22}
+.profile-spark{color:#ffd86a;font-size:17px;text-shadow:0 0 10px #ffd86a88}
+.wallet-preview{min-height:160px;border-radius:18px;padding:18px;background:linear-gradient(135deg,#263b26,#0c110d);border:1px solid #55733a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.wallet-preview .wallet-art{transform:scale(1.25)}.wallet-sticker{position:absolute;right:23%;bottom:22px;transform:scale(.55)}
+@media(max-width:520px){.product-grid{grid-template-columns:1fr 1fr;gap:8px}.product-card{padding:10px}.product-visual{height:100px}.product-card .action,.product-card .secondary{padding:9px 10px;font-size:12px}.zumi.large{width:100px;height:100px}}
+
+
+/* ZUMO GLOBAL2 1.5 — New Year event, offline edition */
+.product-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;cursor:pointer}
+.product-card:hover{transform:translateY(-3px);border-color:#83ad4c;box-shadow:0 10px 24px #0005}
+.product-card:active{transform:scale(.975)}
+.product-visual .wallet-art,.product-visual .card-art{transition:transform .28s ease,filter .28s ease}
+.product-card:hover .wallet-art,.product-card:hover .card-art{transform:scale(1.08);filter:brightness(1.12)}
+.product-detail{margin-top:16px;padding:18px;border:1px solid #64883d;border-radius:18px;background:linear-gradient(145deg,#263825,#121a13);animation:detailIn .24s ease;scroll-margin-top:16px}
+@keyframes detailIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.detail-art{min-height:190px;border-radius:15px;background:radial-gradient(circle,#405b32,#121a13 72%);display:flex;align-items:center;justify-content:center;overflow:hidden;margin:12px 0}
+.detail-art .wallet-art{transform:scale(1.65)}.detail-art .card-art{transform:scale(1.65)}
+.detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.purchase-flash{animation:purchased .5s ease}
+@keyframes purchased{0%{box-shadow:0 0 0 0 #c5f36a00}35%{box-shadow:0 0 0 5px #c5f36a55}100%{box-shadow:0 0 0 0 #c5f36a00}}
+.balance-pop{animation:balancePop .32s ease}
+@keyframes balancePop{50%{transform:scale(1.12);color:#e5ffad}}
+.profile-selectors{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.profile-selectors button{width:100%;text-align:left;transition:transform .18s,border-color .18s}
+.profile-selectors button:active{transform:scale(.97)}
+.profile-choice{border:1px solid var(--line);background:#111a12;color:var(--white);border-radius:12px;padding:11px}
+.profile-choice.active{border-color:var(--lime);box-shadow:0 0 0 1px #c5f36a44}
+@media(max-width:520px){.detail-art{min-height:155px}.detail-art .wallet-art{transform:scale(1.35)}.detail-art .card-art{transform:scale(1.35)}.profile-selectors{grid-template-columns:1fr}}
+
+
+/* GLOBAL2 1.5 */
+.game-launcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 22px}
+.game-shortcut{border:1px solid var(--line);border-radius:19px;background:linear-gradient(150deg,#263426,#141c15);color:var(--white);padding:16px 9px;display:flex;align-items:center;flex-direction:column;gap:8px;min-width:0;transition:transform .16s,border-color .16s;}
+.game-shortcut:active{transform:scale(.96)}.game-shortcut:hover{border-color:var(--lime)}.game-shortcut b{font-size:13px}.game-shortcut small{font-size:11px;color:var(--muted)}
+.game-icon{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;font-size:37px;box-shadow:inset 0 1px 0 #ffffff22,0 9px 18px #0005}.clicker-icon{background:linear-gradient(145deg,#e8ff9a,#6da52d)}.sunset-icon{background:linear-gradient(145deg,#ffcf81,#e66c49,#65436d)}.kombat-icon{background:linear-gradient(145deg,#ff9a69,#9c3d3d,#402b49)}
+.game-screen{border:1px solid var(--line);border-radius:18px;padding:16px;background:linear-gradient(145deg,#1e2b1f,#111812);margin:12px 0}.game-screen h2{color:var(--lime)}
+.bank-hero{background:linear-gradient(135deg,#253b31,#121915);padding:24px}.bank-card-art{width:min(100%,330px);height:190px;margin:0 auto 18px;padding:20px;border-radius:19px}.bank-balance{font-size:38px;font-weight:950;color:var(--lime);margin:8px 0 18px}.bank-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chat-card{text-align:center}.chat-mascot{font-size:55px;margin:8px}.chat-bubble{background:#293829;border:1px solid #506747;border-radius:16px;padding:14px;margin:10px auto 18px;max-width:520px}.chat-answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chat-answers button{min-height:46px}
+.kombat-arena{background:radial-gradient(circle at 50% 20%,#46563a,#172019 65%);border:1px solid #536b3b;border-radius:17px;padding:22px;text-align:center}.fighters{display:flex;justify-content:space-around;align-items:center;gap:12px;margin:22px 0}.fighter{font-size:58px;filter:drop-shadow(0 8px 9px #0008)}.health-track{height:13px;background:#492d2d;border-radius:20px;overflow:hidden;margin:7px 0 14px}.health-fill{height:100%;background:linear-gradient(90deg,#a7e65a,#e4f77b);transition:width .2s}.drive-canvas{width:100%;max-width:520px;height:auto;aspect-ratio:4/5;display:block;margin:12px auto;background:linear-gradient(#e88d65,#5d496b 55%,#263d32);border-radius:16px;border:1px solid #71804c;touch-action:pan-y;image-rendering:pixelated}.drive-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.drive-controls button{min-width:75px;min-height:48px}
+@media(max-width:520px){.game-launcher{gap:8px}.game-shortcut{padding:12px 5px}.game-icon{width:62px;height:62px;font-size:31px;border-radius:18px}.game-shortcut b{font-size:11px}.chat-answers{grid-template-columns:1fr}.bank-card-art{height:165px}}
+
+
+/* ZUMOBANK refresh · 1.5 beta */
+.bank-shell{position:relative;overflow:hidden;padding:18px;border:1px solid #6f9d35;border-radius:25px;background:radial-gradient(ellipse at 50% -10%,#395c20 0%,#172117 43%,#0b100c 100%);box-shadow:0 15px 40px #0007,inset 0 1px 0 #ffffff12}
+.bank-topline,.bank-balance-caption{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:900;letter-spacing:1.1px;color:#b9e77c}
+.bank-status{color:#c5f36b}.bank-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#a7ef4b;box-shadow:0 0 10px #a7ef4b;margin-right:5px}
+.bank-main-card{margin:17px auto 15px;max-width:390px;padding:13px;border:1px solid #a7db62;border-radius:22px;background:linear-gradient(145deg,#293b25,#101711 62%,#263d1b);box-shadow:0 14px 28px #0008,0 0 22px #9eea3b22;transform:perspective(900px) rotateX(1deg)}
+.bank-card-head,.bank-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:950;letter-spacing:1px;color:#eaffc9}.bank-card-head span:last-child{color:#c5f36b}
+.bank-main-card .bank-card-art{width:100%;height:155px;margin:9px auto 10px;border-radius:15px;box-shadow:inset 0 1px 0 #ffffff30,0 9px 20px #0007}
+.bank-card-foot small{display:block;color:#a9ba9d;font-size:8px;letter-spacing:1px;margin-bottom:3px}.bank-card-foot b{font-size:11px}.bank-chip{font-size:24px;color:#c5f36b}
+.bank-balance-panel{padding:15px 16px;border:1px solid #415b2e;border-radius:18px;background:linear-gradient(120deg,#172219,#101611)}
+.bank-balance{font-size:clamp(30px,8vw,42px);font-weight:1000;letter-spacing:-1.5px;color:#c5f36b;margin:5px 0 10px;text-shadow:0 0 18px #a8ed4c35}
+.bank-balance-caption span:last-child{color:#82977a;font-size:9px}.bank-cashback-line{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #ffffff12;padding-top:10px;font-size:11px;color:#b9c9ad}.bank-cashback-line b{color:#d7ff9a}
+.bank-picker-panel{margin-top:12px;padding:13px;border-radius:16px;background:#111a12;border:1px solid #354a2b}.bank-picker-panel label{font-size:10px;letter-spacing:1px;font-weight:900;color:#b9e77c}.bank-picker-panel select{width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1px solid #5b7d37;background:#172019;color:#f2f5ed;font-weight:800}.bank-picker-panel p{font-size:10px;margin:8px 0 0}
+.bank-open-actions{width:100%;margin-top:13px;display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-radius:15px}.bank-actions-card{margin-top:14px}.bank-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bank-action-tile{min-height:108px;padding:13px;text-align:left;border:1px solid #3c5230;border-radius:16px;background:linear-gradient(145deg,#202d20,#111812);color:#eff7e8;display:flex;flex-direction:column;align-items:flex-start;gap:5px}.bank-action-tile>span{font-size:23px;color:#c5f36b}.bank-action-tile b{font-size:13px}.bank-action-tile small{font-size:10px;color:#9eaf96}.bank-transfer-tile{border-color:#8bbd45;background:linear-gradient(145deg,#2c421e,#172018);box-shadow:inset 0 0 18px #a8ed4c10}.bank-history-card{margin-top:14px}
+.bank-transfer-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:#030603d9;backdrop-filter:blur(9px)}.bank-transfer-modal{position:relative;width:min(100%,390px);padding:25px 20px 20px;border:1px solid #a6e84b;border-radius:23px;background:radial-gradient(ellipse at 50% 0%,#304b20,#111912 58%);box-shadow:0 0 35px #9de83a30,0 24px 70px #000b;text-align:center;animation:detailIn .2s ease}.bank-modal-close{position:absolute;right:12px;top:10px;border:0;background:#ffffff12;color:#eaffd0;width:32px;height:32px;border-radius:50%;font-size:23px}.bank-modal-icon{width:55px;height:55px;margin:2px auto 13px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#c8ff6d,#71ad27);color:#13200c;font-size:30px;font-weight:1000;box-shadow:0 0 22px #a8ed4c55}.bank-transfer-modal h2{margin:8px 0;color:#f1ffdf}.bank-transfer-modal p{color:#c2d0b9;font-size:13px;line-height:1.5}.bank-transfer-modal p b{color:#c5f36b}.bank-modal-feature{display:flex;align-items:center;gap:12px;text-align:left;padding:11px;margin:9px 0;border:1px solid #ffffff14;border-radius:13px;background:#ffffff08}.bank-modal-feature>span{font-size:22px}.bank-modal-feature b,.bank-modal-feature small{display:block}.bank-modal-feature b{font-size:12px}.bank-modal-feature small{font-size:10px;color:#9fb197;margin-top:3px}.bank-transfer-modal .action{width:100%;margin-top:10px}
+@media(max-width:520px){.bank-shell{padding:13px}.bank-main-card .bank-card-art{height:135px}.bank-action-tile{min-height:100px;padding:11px}}
+
+.zumi-message,.user-message{max-width:86%;padding:11px 13px;border-radius:15px;line-height:1.4;overflow-wrap:anywhere}
+.zumi-message{align-self:flex-start;background:#293829;border:1px solid #506747;border-bottom-left-radius:5px}
+.user-message{align-self:flex-end;background:#c5f36b;color:#172018;border-bottom-right-radius:5px}
+#zumiChatForm input{background:#172019;color:#f2f5ed;border:1px solid #506747;border-radius:12px;padding:12px}
+#zumiChatForm button{min-width:48px}
+
+.zumi.mega{background:radial-gradient(circle at 30% 22%,#b8eaff 0%,#287dff 28%,#0636a8 72%,#061b58 100%);box-shadow:0 0 24px #238bff99,inset 0 0 10px #d5f3ff88;border:2px solid #9edcff}
+.zumi.platinum{background:radial-gradient(circle at 30% 20%,#fff 0%,#dfe5ec 32%,#8e9aa8 70%,#56616e 100%);box-shadow:0 0 20px #dce5ef88,inset 0 0 10px #fff;border:2px solid #f4f7fb}
+
+.avatar-shell{width:104px;height:104px;border-radius:28px;padding:5px;display:grid;place-items:center;background:linear-gradient(135deg,#65745c,#273328);box-shadow:0 8px 22px #0007;margin:12px 0}.avatar-shell{overflow:hidden;flex:0 0 auto}.avatar-shell img{display:block;width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center center;border-radius:22px;max-width:none}.avatar-shell.frame-lime{background:linear-gradient(135deg,#d9ff76,#63a92d,#efffc1);box-shadow:0 0 18px #9be34b77}.avatar-shell.frame-ice{background:linear-gradient(135deg,#e7fbff,#5ac5e8,#a9eaff)}.avatar-shell.frame-fire{background:linear-gradient(135deg,#fff0a1,#f36b36,#8c2525)}.avatar-shell.frame-violet{background:linear-gradient(135deg,#f0caff,#a55be5,#4a2677)}.avatar-shell.frame-chrome{background:linear-gradient(135deg,#fff,#89949a,#e8f0f0,#59656b)}.avatar-shell.frame-royal{background:linear-gradient(135deg,#ffe28a,#c79527,#fff0b5)}.avatar-shell.frame-cyber{background:linear-gradient(135deg,#55ffe0,#9c4dff,#4c9dff)}.avatar-shell.frame-eclipse{background:linear-gradient(135deg,#b9a2ff,#151326,#6c53a8);box-shadow:0 0 20px #8565ff88}
+.avatar-shell.frame-newyear{position:relative;isolation:isolate;padding:7px;background:linear-gradient(145deg,#fff 0%,#dcecff 18%,#c92336 35%,#fff 51%,#a80f25 68%,#f7faff 84%,#c92336 100%);box-shadow:0 0 0 2px #fff,0 0 0 5px #b51e31,0 9px 28px #d21f3d88,inset 0 0 12px #fff;border:1px solid #fff}
+.avatar-shell.frame-newyear:before{content:'❄';position:absolute;z-index:3;top:-8px;left:-5px;color:#fff;font-size:25px;text-shadow:0 1px 5px #b51e31,0 0 8px #fff;pointer-events:none}
+.avatar-shell.frame-newyear:after{content:'🎄';position:absolute;z-index:3;right:-5px;bottom:-7px;font-size:24px;filter:drop-shadow(0 2px 3px #7c1525);pointer-events:none}
+.avatar-shell.frame-newyear img{outline:2px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 3px #b51e31}
+
+
+/* GLOBAL2 1.5 — New Year event (offline edition) */
+.newyear-snow{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}
+.newyear-snow i{position:absolute;top:-24px;color:#eaffff;text-shadow:0 0 8px #b8edff;opacity:.8;font-style:normal;animation:snowfall linear infinite}
+@keyframes snowfall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+.newyear-tree{position:fixed;z-index:89;pointer-events:none;bottom:10px;font-size:30px;filter:drop-shadow(0 0 8px #a4e86a);opacity:.72}
+.newyear-tree.left{left:8px}.newyear-tree.right{right:8px}
+.newyear-banner{border:1px solid #91c95c;background:radial-gradient(circle at 90% 10%,#456b35 0,transparent 42%),linear-gradient(135deg,#1d3020,#17221a);position:relative;overflow:hidden}
+.newyear-banner:after{content:'❄';position:absolute;right:18px;top:8px;font-size:50px;color:#d9f6ff;opacity:.2}
+.newyear-banner .event-date{color:#c7f58c;font-weight:800;letter-spacing:.04em}
+
+
+.avatar-control-wrap{position:relative;display:inline-flex;align-items:center;vertical-align:top;z-index:5}.avatar-toggle{cursor:pointer;outline:none;transition:transform .18s,box-shadow .18s;position:relative}.avatar-toggle:focus-visible{box-shadow:0 0 0 3px #c5f36a,0 8px 22px #0007}.avatar-toggle:active{transform:scale(.96)}.avatar-actions{position:absolute;left:0;top:calc(100% + 7px);display:flex;gap:8px;flex-wrap:wrap;align-items:center;width:max-content;max-width:min(310px,82vw);padding:10px;background:linear-gradient(145deg,#263526,#121a13);border:1px solid #6f914c;border-radius:14px;box-shadow:0 12px 30px #000b;z-index:50;animation:avatarActionsIn .18s ease-out}.avatar-actions[hidden]{display:none!important}.avatar-actions .secondary{margin:0;white-space:normal;font-size:12px;padding:10px 12px}.avatar-file-label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin:0}@keyframes avatarActionsIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Premium illustrated Zumo NFT artwork */
+.nft-art{height:166px;padding:7px;background:radial-gradient(ellipse at 50% 70%,#a7ed5b25,transparent 58%),linear-gradient(145deg,#263a29,#101812)}
+.nft-art .nft-visual{width:100%;height:100%;display:block;filter:drop-shadow(0 9px 8px #0008)}
+.nft-inventory-item .nft-visual{width:100%;height:92px;display:block;filter:drop-shadow(0 6px 6px #0008)}
+.nft-detail-art{width:190px;height:190px;padding:8px;display:grid;place-items:center;flex:none}.nft-detail-art .nft-visual{width:100%;height:100%}
+.nft-visual .body{fill:#b8f05d;stroke:#e2ff9b;stroke-width:3}.nft-visual .limb{fill:none;stroke:#a8e94e;stroke-width:11;stroke-linecap:round}.nft-visual .shoe{fill:#202b22;stroke:#e4ffab;stroke-width:2}.nft-visual .eye{fill:#172018}.nft-visual .shine{fill:#fff;opacity:.8}
+.nft-art small{position:absolute;bottom:8px;left:10px;z-index:2;background:#101812b8;padding:4px 7px;border-radius:20px}
+
+
+/* NFT equipment: profile + active card */
+.nft-equip-panel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px;margin-top:12px;border:1px solid #405b39;border-radius:14px;background:linear-gradient(135deg,#1b2a1e,#111a14)}
+.nft-equip-panel .nft-visual{width:72px;height:66px;flex:0 0 72px}
+.nft-equip-panel .nft-equip-copy{flex:1;min-width:130px}
+.nft-equip-panel .nft-equip-copy b{display:block;margin-bottom:4px}
+.nft-equip-actions{display:flex;gap:7px;flex-wrap:wrap}
+.nft-equip-actions button{font-size:11px;padding:8px 10px}
+.nft-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nft-detail-actions button{flex:1;min-width:145px}
+.profile-nft-equipped{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:12px 0;border:1px solid #526c3d;border-radius:14px;background:linear-gradient(120deg,#263a27,#131d16)}
+.profile-nft-equipped .nft-visual{width:64px;height:58px;flex:0 0 64px}
+.profile-nft-equipped small{display:block;color:#b9c9ae;margin-top:3px}
+.bank-card-art{position:relative;overflow:hidden}
+.bank-card-nft{position:absolute;right:13px;bottom:10px;width:78px;height:70px;display:grid;place-items:center;padding:3px;border-radius:12px;background:#07110dbb;border:1px solid #d6ff9a88;box-shadow:0 5px 18px #0008;z-index:3}
+.bank-card-nft .nft-visual{width:100%;height:100%;max-height:64px}
+.nft-inventory-item .nft-visual{width:100%;height:100px;max-width:130px}
+
+</style>
+
+<style>
+.zumo-pixel-shell{background:#101a25;border:1px solid #536a71;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #0007;margin:12px 0}
+.zumo-pixel-hud,.zumo-pixel-foot{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:#172b32;color:#d9f3dc;font:800 10px ui-monospace,monospace;letter-spacing:.6px}
+#parkourPixelCanvas{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#142239;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
+.zumo-pixel-foot{background:#203a37;color:#b8d5c1;font-size:9px}
+.zumo-pixel-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.zumo-pixel-controls button{min-height:54px;font-weight:950;letter-spacing:.5px;touch-action:manipulation}
+@media(max-width:520px){.zumo-pixel-hud{font-size:9px;padding:8px}.zumo-pixel-foot{font-size:8px}}
+
+/* ZUMO NFT collection */
+.nft-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;border:1px solid #405d32;border-radius:18px;background:radial-gradient(circle at 85% 20%,#466d2b88,transparent 42%),linear-gradient(135deg,#18251a,#101712);margin-bottom:16px}.nft-intro h2{margin:6px 0}.nft-gem{font-size:48px;filter:drop-shadow(0 0 16px #b6f56a88)}.nft-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.nft-card{border:1px solid #354b32;border-radius:17px;background:linear-gradient(155deg,#1b281d,#111813);padding:13px;min-width:0}.nft-art{height:125px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;background:radial-gradient(circle at 50% 35%,#9eea6540,transparent 60%),linear-gradient(145deg,#293b2b,#131c16);font-size:52px;position:relative;overflow:hidden}.nft-art small{font-size:10px;letter-spacing:1px;color:#c5d6b8;text-transform:uppercase}.nft-meta{display:flex;justify-content:space-between;gap:5px;margin:10px 0 7px;font-size:10px}.nft-rarity{color:#c6f58b;font-weight:900;text-transform:uppercase;letter-spacing:.5px}.nft-stock{color:#aab8a3}.nft-card p{font-size:12px;min-height:38px}.nft-card .row{align-items:center;gap:8px}.nft-card .row strong{font-size:13px;color:var(--lime)}.nft-inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.nft-inventory-item{display:flex;flex-direction:column;gap:5px;align-items:center;text-align:center;padding:12px;border:1px solid #3c5735;border-radius:13px;background:#172119}.nft-inventory-item span{font-size:32px}.nft-inventory-item small{color:#b6d59c}.nft-inventory-item button{width:100%;padding:7px}.nft-detail{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.nft-detail>div:last-child{flex:1;min-width:220px}.nft-detail-art{font-size:75px;width:130px;height:130px;display:grid;place-items:center;border-radius:20px;background:radial-gradient(circle,#9ce65a55,#172119 70%)}.rarity-легендарная,.rarity-мифическая{border-color:#b99b52;box-shadow:0 0 18px #d5ad4430}.rarity-эпическая{border-color:#8e65bd}.rarity-редкая{border-color:#5b9cbb}
+</style>
+<style>
+.nft-art{height:166px!important;padding:7px!important}.nft-art .nft-visual{width:100%;height:100%;display:block}.nft-inventory-item .nft-visual{width:100%;height:92px;display:block}.nft-detail-art{width:190px!important;height:190px!important;padding:8px!important}.nft-detail-art .nft-visual{width:100%;height:100%}.nft-art small{position:absolute;bottom:8px;left:10px;z-index:2;background:#101812b8;padding:4px 7px;border-radius:20px}</style>
+</head>
+<body>
+<div class="newyear-snow" id="newyearSnow" aria-hidden="true"></div><div class="newyear-tree left" aria-hidden="true">🎄</div><div class="newyear-tree right" aria-hidden="true">🎄</div>
+<div class="shell">
+<header><div class="logo">🍋 ZUMO<span>.</span></div><div class="row"><span class="pill version-pill">● ZUMO GLOBAL2 1.5</span><span class="pill" id="headerName">Гость</span></div></header>
+<div class="layout">
+<nav id="sideNav">
+<button class="navbtn active" data-page="home">🏠 Главная</button>
+<button class="navbtn" data-page="events">⚔️ Соревнования</button>
+<button class="navbtn" data-page="games">🎮 Игры</button>
+
+<button class="navbtn" data-page="profile">👤 Профиль</button>
+<button class="navbtn" data-page="shop">🛍️ ZUMO Market</button>
+<button class="navbtn" data-page="bank">💳 ZUMOBANK</button>
+<button class="navbtn" data-page="chat">💬 Zumi Chat</button>
+<button class="navbtn" data-page="admin">🛠️ Админ-панель</button>
+</nav>
+<main>
+<section class="page active" id="home">
+<div class="card newyear-banner"><div class="event-date">❄ НОВОГОДНИЙ ИВЕНТ · ДО 31 ЯНВАРЯ</div><h2 style="margin:8px 0">🎄 Зима пришла в ZUMO!</h2><p class="muted">Снег, праздничное оформление и сезонные сюрпризы. Событие работает в локальной версии 1.5.</p></div>
+<div class="hero"><span class="tag">ТВОЯ ИГРОВАЯ ПЛАТФОРМА</span><h1>Играй. Соревнуйся.<br>Побеждай.</h1><p>Выполняй задания, отправляй результаты, поднимайся в рейтинге и собирай награды вместе с сообществом ZUMO.</p><button class="action" onclick="showPage('events')">Найти соревнование →</button></div>
+<div class="stats"><div class="stat"><small>Твой ELO</small><strong id="homeElo">100</strong></div><div class="stat"><small>Монеты</small><strong id="homeCoins">100</strong></div><div class="stat"><small>Победы</small><strong id="homeWins">0</strong></div></div>
+<div class="grid2"><div class="card"><h2>⚔️ Активные соревнования</h2><div id="homeEvents" class="muted">Пока нет соревнований.</div><button class="secondary" onclick="showPage('events')">Все соревнования</button></div><div class="card"><h2>🏆 Твой прогресс</h2><p class="muted">Каждая победа приближает тебя к вершине рейтинга.</p><div class="row"><span>Поражения</span><b id="homeLosses">0</b></div><div class="row"><span>Титул</span><b>Новичок</b></div></div></div>
+</section>
+<section class="page" id="games"><h1>Игры ZUMO</h1><p class="sub">Открывай игры как приложения — нажми на ярлык.</p>
+<div class="row" style="gap:8px;flex-wrap:wrap;margin:12px 0"><button class="secondary" onclick="showGameLevels()">📚 Вкладка уровней</button><span class="tag" id="parkourProgressTag">Уровень 1 / 200</span></div><div class="game-launcher" id="gameLauncher">
+<button class="game-shortcut" onclick="launchGame('clicker')"><span class="game-icon clicker-icon">🪙</span><b>ZUMO Clicker</b><small>Собирай ZMC</small></button>
+<button class="game-shortcut" onclick="launchGame('parkour')"><span class="game-icon sunset-icon">🧗</span><b>ZUMO PARKOUR</b><small>200 уровней</small></button>
+<button class="game-shortcut" onclick="launchGame('upgrade')"><span class="game-icon kombat-icon">💎</span><b>ZUMO UPGRADE</b><small>Обычный апгрейд</small></button>
+<button class="game-shortcut" onclick="launchGame('mega-upgrade')"><span class="game-icon kombat-icon">🚀</span><b>MEGA UPGRADE</b><small>Цепочка ×22 и выше</small></button>
+</div>
+<div id="gameScreen" class="game-screen" style="display:none"></div>
+<div class="card" id="clickerGame" style="display:none;text-align:center;background:linear-gradient(145deg,#253723,#172119)">
+<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><span class="tag">GAME 01</span></div>
+<h2 style="font-size:25px;color:var(--lime);margin:12px 0 4px">ZUMO CLICKER</h2><p class="muted">Бесконечный режим: нажимай на ZMC и пополняй кошелёк.</p>
+<div style="font-size:14px;color:var(--muted);margin-top:18px">БАЛАНС АКТИВНОЙ КАРТЫ</div><div style="font-size:36px;font-weight:950;color:var(--lime)" id="zmcWallet">0 ZMC</div>
+<div class="stats" style="grid-template-columns:repeat(2,1fr);text-align:left"><div class="stat"><small>Получено за сессию</small><strong id="clickScore">0</strong></div><div class="stat"><small>Бонус Zumi</small><strong id="clickBonus">+0</strong></div></div>
+<div class="clicker-wrap"><div id="zmcCoin" role="button" tabindex="0" aria-label="Кликнуть по монете" onclick="clickZmc()" style="width:165px;height:165px;border-radius:50%;margin:18px auto;background:radial-gradient(circle at 35% 30%,#efffc1,#c5f36a 48%,#659b2e);border:8px solid #83b947;box-shadow:0 0 35px #9be34b55;display:flex;align-items:center;justify-content:center;color:#203018;font-size:34px;font-weight:950;user-select:none;cursor:pointer">ZMC</div></div>
+<p class="muted" id="clickMessage" style="font-size:13px;margin-top:14px">Нажимай на монету — каждый клик приносит ZMC!</p><div class="grid2" style="text-align:left;margin-top:18px"><div class="stat"><small>Лучший результат</small><strong id="clickBest">0</strong></div><div class="stat"><small>Всего кликов</small><strong id="clickTotal">0</strong></div></div></div>
+<div class="card" id="gameInfo"><h2>🍋 Игровая площадка ZUMO</h2><p class="muted">Выбирай ярлык выше. Рекорды и награды сохраняются в этом браузере.</p></div>
+<div class="card"><h2>Что такое ZumoCoin?</h2><p class="muted">ZMC — шуточная внутриигровая валюта ZUMO. Она не является криптовалютой, не имеет денежной стоимости, её нельзя купить за реальные деньги или вывести.</p></div></section>
+<section class="page" id="events"><h1>Соревнования</h1><p class="sub">Выбирай испытание и отправляй свой результат.</p><div id="eventList"></div></section>
+<section class="page" id="rating"><h1>Таблица лидеров</h1><p class="sub">Соревнуйся и поднимайся выше.</p><div class="card"><table><thead><tr><th>#</th><th>Игрок</th><th>Уровень</th><th>ELO</th><th>Победы</th></tr></thead><tbody id="leaderRows"></tbody></table></div></section>
+<section class="page" id="profile"><h1>Мой профиль</h1><p class="sub">Твоя статистика, ZMC и коллекция.</p>
+<div class="card"><label>Имя игрока</label><input id="playerName" maxlength="20" placeholder="Например, ZumoPlayer"><button class="action" onclick="saveName()">Сохранить имя</button><div class="profile-nameplate" id="profileNameplate" style="margin:18px 0"><div class="avatar-control-wrap"><div id="profileAvatar" class="avatar-shell avatar-toggle" role="button" tabindex="0" aria-label="Показать настройки аватара" aria-expanded="false" aria-controls="avatarActions" onclick="toggleAvatarActions()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleAvatarActions()}">🍋</div><div id="avatarActions" class="avatar-actions" hidden style="display:none"><label class="secondary avatar-file-label" for="profilePhotoInput">Изменить фото</label><input id="profilePhotoInput" type="file" accept="image/*" onchange="uploadProfilePhoto(event)" hidden><button class="secondary" type="button" onclick="removeProfilePhoto()">Вернуть прежнюю аватарку</button></div></div><div class="row"><span class="nick-line" id="profileNick"><b>Игрок</b></span><span class="tag" id="profileRoleTag">ZUMO PLAYER</span></div><div class="row" style="justify-content:flex-start;gap:8px;margin-top:9px;flex-wrap:wrap"><span id="profileTitle"></span><span id="profileBadge"></span></div></div>
+<button class="secondary" onclick="showPage('rating')">🏆 Открыть рейтинг</button><div class="stats"><div class="stat"><small>ELO</small><strong id="profileElo">100</strong></div><div class="stat"><small>Монеты</small><strong id="profileCoins">100</strong></div><div class="stat"><small>Победы</small><strong id="profileWins">0</strong></div></div><div class="row item"><span>Поражения</span><b id="profileLosses">0</b></div><div class="row item"><span>Титул</span><b>Новичок</b></div></div>
+<div class="card"><div class="row"><h2>👛 Кошелёк</h2></div><p class="muted">Карты, оформление и свободные места хранятся здесь. Баланс находится в ZUMOBANK.</p><button class="action" id="walletTabButton" onclick="toggleWalletTab()">Открыть кошелёк →</button><div id="walletManager" style="display:none;margin-top:16px"><div class="wallet-preview" id="walletPreview"></div><p class="muted" id="walletInfo">Кошелёк ZUMO</p><div class="row" style="flex-wrap:wrap"><b id="walletSlotsCount">Занято 1 / 5 слотов</b><span class="tag" id="walletSlotsUpgrade">+0 слотов</span></div><div id="walletCardsList" style="margin-top:12px"></div><div class="item" style="margin-top:12px"><label for="walletCardSelect">Добавить карту в кошелёк</label><select id="walletCardSelect" style="width:100%;margin:8px 0;background:#172019;color:#f2f5ed;border:1px solid #506747;border-radius:12px;padding:12px"></select><button class="action" onclick="addCardToWallet()">＋ Добавить карту</button><p class="muted" style="font-size:11px;margin-top:8px">Карты и номера вымышленные, используются только внутри игры ZUMO.</p></div><div class="row" style="margin-top:12px"><button class="secondary" onclick="showPage('shop');setShopTab('wallets')">Оформление кошелька</button><button class="secondary" onclick="showPage('shop');setShopTab('cards')">Получить карту</button></div></div></div>
+<div class="card"><h2>🎟️ Промокод ZUMO</h2><p class="muted">Каждый код можно активировать один раз на этом профиле. Другие профили могут использовать те же коды независимо.</p><div class="row" style="gap:8px;flex-wrap:wrap"><input id="promoInput" maxlength="24" placeholder="Введи промокод" style="flex:1;min-width:150px;text-transform:uppercase"><button class="action" onclick="redeemPromo()">Активировать</button></div><div id="promoMessage" class="muted" style="margin-top:9px" aria-live="polite"></div></div>
+<div class="card" id="profileNftCard"><div class="row"><h2>💠 Моя NFT-коллекция</h2><span class="tag" id="profileNftCount">0 NFT</span></div><p class="muted">Твои чиби-Зумо, фоны и коллекционные предметы.</p><div id="profileNftCollection" class="nft-inventory-grid"></div><button class="action" onclick="showPage('shop');setShopTab('nft')">Открыть NFT-магазин →</button></div>
+<div class="card"><div class="row"><h2>✨ Мой Zumi</h2><span class="tag" id="activeZumiLabel">Не выбран</span></div><div id="profileZumi" class="empty">Пока нет активного Zumi.</div><button class="secondary" onclick="showPage('shop');setShopTab('zumi')">Открыть коллекцию Zumi</button></div><p class="muted">Прогресс хранится в этом браузере на данном устройстве.</p></section>
+<section class="page" id="shop"><h1>ZUMO Market</h1><p class="sub">Кошельки, карты и коллекционные Zumi за ZMC.</p><div class="card"><div class="row"><span class="section-kicker">БАЛАНС АКТИВНОЙ КАРТЫ</span><strong id="marketBalance" style="color:var(--lime)">0 ZMC</strong></div><div class="shop-tabs"><button class="shop-tab active" data-shop-tab="wallets" onclick="setShopTab('wallets')">👛 Кошельки</button><button class="shop-tab" data-shop-tab="cards" onclick="setShopTab('cards')">💳 ZUMOBANK</button><button class="shop-tab" data-shop-tab="zumi" onclick="setShopTab('zumi')">✨ ZUMI</button><button class="shop-tab" data-shop-tab="nft" onclick="setShopTab('nft')">💠 NFT</button><button class="shop-tab" data-shop-tab="frames" onclick="setShopTab('frames')">🖼️ Рамки</button><button class="shop-tab" data-shop-tab="classic" onclick="setShopTab('classic')">🎨 Оформление</button><button class="shop-tab" data-shop-tab="market" onclick="setShopTab('market')">🏷️ Акции ZUMO</button></div><div id="shopCatalog"></div><div id="botMarket"></div><div id="productDetail"></div></div></section>
+<section class="page" id="bank">
+<h1>ZUMOBANK</h1><p class="sub">Твои карты, игровой баланс и операции в ZMC.</p>
+<div class="bank-shell">
+  <div class="bank-topline"><span>✦ DIGITAL GAME BANKING</span><span class="bank-status"><i></i> СИСТЕМА АКТИВНА</span></div>
+  <div class="bank-main-card">
+    <div class="bank-card-head"><span>ZUMOBANK</span><span>✦ PREMIUM</span></div>
+    <div id="bankCardVisual" class="card-art prism bank-card-art"><span>ZUMOBANK · GAME ONLY</span><strong>PREMIUM</strong></div>
+    <div class="bank-card-foot"><div><small>АКТИВНАЯ КАРТА</small><b id="bankCardLabel">ZUMOBANK CARD</b></div><div class="bank-chip">▦</div></div>
+  </div>
+  <div class="bank-balance-panel">
+    <div class="bank-balance-caption"><span>БАЛАНС КАРТЫ</span><span>● ZMC ACCOUNT</span></div>
+    <div class="bank-balance" id="bankBalance">0 ZMC</div>
+    <div class="bank-cashback-line"><span>✦ Преимущества карты</span><b id="bankCardPerk">Скидки и бонусы</b></div>
+  </div>
+  <div class="bank-picker-panel"><label for="activeBankCardSelect">МОИ КАРТЫ · ВЫБРАТЬ АКТИВНУЮ</label><select id="activeBankCardSelect" onchange="selectBankCard(this.value)"></select><p class="muted">Переключайся между картами, прикреплёнными к кошельку.</p></div>
+  <button class="action bank-open-actions" onclick="showBankActions()">Открыть управление картой <span>→</span></button>
+</div>
+<div id="bankActions" class="card bank-actions-card" style="display:none"><div class="row"><h2>Операции с картой</h2><span class="tag">1.5 БЕТА</span></div>
+  <div class="bank-actions">
+    <button class="bank-action-tile bank-transfer-tile" onclick="showTransferNotice()"><span>↗</span><b>Перевести</b><small>Карта → карта</small></button>
+    <button class="bank-action-tile" onclick="bankAction('pay')"><span>▣</span><b>Оплатить</b><small>Игровая оплата</small></button>
+    <button class="bank-action-tile" onclick="showCreditForm()"><span>＋</span><b>Кредит</b><small>Игровой кредит</small></button>
+    <button class="bank-action-tile" onclick="openNftTopup()"><span>💠</span><b>Пополнить</b><small>Через NFT</small></button>
+  </div>
+  <div id="creditForm" class="item" style="display:none;margin-top:14px"><b>Игровой кредит</b><p class="muted">Срок зависит от суммы. Кредит нужно будет погасить.</p><label for="loanAmount">Сумма кредита, ZMC</label><input id="loanAmount" type="number" min="100" max="50000" step="100" value="1000" oninput="previewLoan()"><div id="loanPreview" class="muted" style="margin:10px 0"></div><button class="action" onclick="takeLoan()">Оформить кредит</button></div>
+  <div id="bankActionResult" class="muted" style="margin-top:14px">Выбери действие. Все операции работают только внутри игры.</div><div id="loanStatus" style="margin-top:12px"></div>
+</div>
+<div class="card bank-history-card"><div class="row"><h2>История операций</h2><span class="tag">TRANSACTIONS</span></div><div id="bankHistory" class="muted">Операций пока нет.</div></div>
+<p class="muted">ZUMOBANK — игровая банковская система. Настоящие банковские платежи не выполняются.</p>
+<div class="bank-transfer-overlay" id="transferComingSoon" style="display:none" role="dialog" aria-modal="true" aria-labelledby="transferNoticeTitle" onclick="if(event.target===this)hideTransferNotice()">
+  <div class="bank-transfer-modal"><button class="bank-modal-close" onclick="hideTransferNotice()" aria-label="Закрыть">×</button><div class="bank-modal-icon">↗</div><div class="section-kicker">ZUMO PAY</div><h2 id="transferNoticeTitle">Переводы скоро появятся!</h2><p>Функция перевода с карты на карту будет доступна в обновлении <b>1.5.1 ONLINE</b>.</p><div class="bank-modal-feature"><span>💳</span><div><b>Между своими картами</b><small>Перевод ZMC между картами в кошельке</small></div></div><div class="bank-modal-feature"><span>👥</span><div><b>Друзьям</b><small>Отправка ZMC на карту другого игрока</small></div></div><button class="action" onclick="hideTransferNotice()">Понятно</button></div>
+</div>
+</section>
+<section class="page" id="chat">
+<h1>Zumi Chat</h1><p class="sub">Отдельный чат с твоим Zumi. Пиши обычными сообщениями.</p>
+<div class="card" style="padding:0;overflow:hidden">
+  <div class="row" style="padding:14px 16px;background:#202d21;border-bottom:1px solid #40563a">
+    <div class="chat-mascot" id="chatMascot" style="font-size:34px;margin:0">🍋</div>
+    <div style="flex:1"><b>Твой Zumi</b><div class="muted" style="font-size:12px">Помощник ZUMO · офлайн-режим</div></div>
+    <span class="tag">● В сети</span>
+  </div>
+  <div id="chatMessages" aria-live="polite" style="height:360px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px">
+    <div class="zumi-message">Привет! Я твой Zumi 🍋 Можешь спросить меня про игры, ZMC, магазин или просто поболтать.</div>
+  </div>
+  <form id="zumiChatForm" style="display:flex;gap:8px;padding:12px;border-top:1px solid #40563a" onsubmit="sendZumiMessage(event)">
+    <input id="zumiChatInput" type="text" maxlength="500" autocomplete="off" placeholder="Напиши сообщение..." style="flex:1;min-width:0;margin:0">
+    <button class="action" type="submit">➤</button>
+  </form>
+  <div class="muted" style="font-size:11px;padding:0 14px 12px">Сейчас работает локальный помощник. Для настоящих ответов генеративного ИИ потребуется подключить защищённый сервер.</div>
+</div>
+</section>
+<section class="page" id="admin"><h1>Админ-панель</h1><p class="sub">Инструменты управления соревнованиями.</p><div class="card"><h2>Создать соревнование</h2><label>Название</label><input id="newTitle" placeholder="Например, Недельный челлендж"><label>Описание задания</label><textarea id="newDesc" rows="3" placeholder="Опиши правила и формат результата"></textarea><label>Награда в монетах</label><input id="newReward" type="number" min="0" value="50"><button class="action" onclick="createEvent()">Опубликовать в демо</button></div><div class="card"><h2>Результаты игроков</h2><div id="submissions"><p class="muted">Пока нет отправленных результатов.</p></div></div></section>
+</main></div>
+<div class="mobilebar" id="mobileNav">
+<button class="active" data-page="home">🏠<br>Главная</button><button data-page="events">⚔️<br>Сорев.</button><button data-page="games">🎮<br>Игры</button><button data-page="shop">🛍️<br>Маркет</button><button data-page="profile">👤<br>Профиль</button><button data-page="bank">💳<br>Банк</button><button data-page="chat">💬<br>Чат</button>
+</div>
+<footer>1.5 БЕТА · БЕЗ СЕРВЕРА</footer>
+</div>
+<script>
+'use strict';
+
+const KEY = 'zumo_demo_v1';
+let state;
+
+try {
+  state = JSON.parse(localStorage.getItem(KEY) || 'null');
+} catch (error) {
+  state = null;
+}
+
+if (!state || typeof state !== 'object') {
+  state = {name:'Игрок',elo:100,coins:100,wins:0,losses:0,events:[],submissions:[],owned:[]};
+}
+
+state.name = String(state.name || 'Игрок');
+state.elo = Number(state.elo || 100);
+state.coins = Number(state.coins || 100);
+state.wins = Number(state.wins || 0);
+state.losses = Number(state.losses || 0);
+state.events = Array.isArray(state.events) ? state.events : [];
+state.submissions = Array.isArray(state.submissions) ? state.submissions : [];
+state.owned = Array.isArray(state.owned) ? state.owned : [];
+state.zmc = Number(state.zmc || 0);
+state.zmcBest = Number(state.zmcBest || 0);
+state.zmcTotal = Number(state.zmcTotal || 0);
+state.walletSkin = state.walletSkin || 'wallet-basic'; state.cardSkin = state.cardSkin || 'card-basic'; state.activeBankCardUid=state.activeBankCardUid||'';
+state.zumiOwned = Array.isArray(state.zumiOwned) ? state.zumiOwned : [];
+state.nftOwned=Array.isArray(state.nftOwned)?state.nftOwned:[];state.nftMinted=state.nftMinted&&typeof state.nftMinted==='object'?state.nftMinted:{};state.equippedProfileNft=typeof state.equippedProfileNft==='string'?state.equippedProfileNft:'';state.nftPreviousFrame=typeof state.nftPreviousFrame==='string'?state.nftPreviousFrame:'';state.equippedCardNft=typeof state.equippedCardNft==='string'?state.equippedCardNft:'';state.cardNftAttachments=state.cardNftAttachments&&typeof state.cardNftAttachments==='object'?state.cardNftAttachments:{};
+state.activeZumi = state.activeZumi || ''; state.walletZumi = state.walletZumi || '';
+state.equippedTitle=state.equippedTitle||((state.equippedCatalog||[]).includes('elite')?'elite':'');state.equippedProfileStyle=state.equippedProfileStyle||((state.equippedCatalog||[]).includes('lime')?'lime':'');state.equippedProfileBadge=state.equippedProfileBadge||((state.equippedCatalog||[]).includes('spark')?'spark':'');state.verified=!!state.verified;
+state.botPurchases=Array.isArray(state.botPurchases)?state.botPurchases:[];state.walletSlotsBonus=Number(state.walletSlotsBonus||0);state.walletSlotUpgrades=Number(state.walletSlotUpgrades||0);state.walletCards=Array.isArray(state.walletCards)?state.walletCards:[];state.usedPromos=Array.isArray(state.usedPromos)?state.usedPromos:[];state.equippedCatalog=Array.isArray(state.equippedCatalog)?state.equippedCatalog:[];state.bankBalance=Number(state.bankBalance||0);if(state.bankBalance===0&&Number(state.zmc||0)>0)state.bankBalance=Number(state.zmc||0);state.bankHistory=Array.isArray(state.bankHistory)?state.bankHistory:[];state.activeLoan=state.activeLoan&&typeof state.activeLoan==='object'?state.activeLoan:null;state.kombatBest=Number(state.kombatBest||0);state.kombatWins=Number(state.kombatWins||0);state.driveBest=Number(state.driveBest||0);state.parkourLevel=Math.max(1,Math.min(200,Number(state.parkourLevel||1)));state.parkourObstacle=Number(state.parkourObstacle||0);state.parkourBest=Math.max(0,Number(state.parkourBest||0));state.parkourCompleted=!!state.parkourCompleted;state.avatarDataUrl=typeof state.avatarDataUrl==='string'?state.avatarDataUrl:'';state.equippedFrame=state.equippedFrame||'frame-basic';state.profileRole=typeof state.profileRole==='string'?state.profileRole:'';state.ownedFrames=Array.isArray(state.ownedFrames)?state.ownedFrames:['frame-basic'];state.upgradeHistory=Array.isArray(state.upgradeHistory)?state.upgradeHistory:[];
+
+const catalog = [
+  {id:'lime',name:'Лаймовый профиль',price:40,desc:'Яркий лаймовый стиль'},
+  {id:'elite',name:'Титул «Элита»',price:120,desc:'Особый титул профиля'},
+  {id:'spark',name:'Значок «Искра»',price:70,desc:'Первый коллекционный значок'}
+];
+
+const profileFrames=[{id:'frame-basic',name:'Стандартная',price:0,rarity:'Обычная'},{id:'frame-lime',name:'Lime Pulse',price:250,rarity:'Необычная'},{id:'frame-ice',name:'Arctic',price:500,rarity:'Редкая'},{id:'frame-fire',name:'Inferno',price:850,rarity:'Эпическая'},{id:'frame-violet',name:'Void Violet',price:1200,rarity:'Эпическая'},{id:'frame-chrome',name:'Chrome',price:1800,rarity:'Легендарная'},{id:'frame-royal',name:'Royal Gold',price:2600,rarity:'Легендарная'},{id:'frame-cyber',name:'Cyber Shift',price:4000,rarity:'Мифическая'},{id:'frame-eclipse',name:'Eclipse',price:6500,rarity:'Секретная'},{id:'frame-newyear',name:'New Year 3D',price:0,rarity:'Ивентовая · только промокод',promoOnly:true}];
+
+
+
+let zmcScore=0;
+
+// Единая точка сохранения: после любого действия обновляет все экраны и баланс.
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+  }catch(error){
+    console.error('Не удалось сохранить ZUMO:',error);
+  }
+  render();
+}
+function getActiveZumi(){return zumis.find(z=>z.id===state.activeZumi)||null}
+function clickBonus(){const z=getActiveZumi();if(!z)return 0;const powers={sprout:[20,1],dash:[1,1],bloom:[10,2],ember:[1,2],aurum:[1,3],nova:[5,2],platinum:[1,5],'rare-zumi':[7,3],'epic-zumi':[6,4],'legend-zumi':[5,6],'mega-zumi':[1,8],'platinum-zumi':[3,10]};const p=powers[z.id];return p&&((Number(state.zmcTotal||0)+1)%p[0]===0)?p[1]:0}
+function walletClickBonus(){const z=zumis.find(x=>x.id===state.walletZumi);if(!z||!hasZumi(z.id))return 0;const perks={sprout:[20,1],dash:[10,1],bloom:[10,2],ember:[8,1],aurum:[10,3],nova:[5,2],platinum:[1,5],'rare-zumi':[7,2],'epic-zumi':[6,3],'legend-zumi':[5,4],'mega-zumi':[5,5],'platinum-zumi':[5,8]};const perk=perks[z.id];return perk&&((Number(state.zmcTotal||0)+1)%perk[0]===0)?perk[1]:0}
+function walletPerkText(id){const p={sprout:'+1 ZMC каждые 20 кликов',dash:'+1 ZMC каждые 10 кликов',bloom:'+2 ZMC каждые 10 кликов',ember:'+1 ZMC каждые 8 кликов',aurum:'+3 ZMC каждые 10 кликов',nova:'+2 ZMC каждые 5 кликов',platinum:'+5 ZMC каждые 5 кликов','rare-zumi':'+2 ZMC каждые 7 кликов','epic-zumi':'+3 ZMC каждые 6 кликов','legend-zumi':'+4 ZMC каждые 5 кликов','mega-zumi':'+5 ZMC каждые 5 кликов','platinum-zumi':'+8 ZMC каждые 5 кликов'};return p[id]||'Нет бонуса кошелька'}
+function renderZmc(){const vals={zmcWallet:Number(state.bankBalance||0).toLocaleString('ru-RU')+' ZMC',clickScore:zmcScore,clickBonus:'+'+clickBonus(),clickBest:state.zmcBest,clickTotal:state.zmcTotal};Object.entries(vals).forEach(([id,v])=>{const e=document.getElementById(id);if(e)e.textContent=v})}
+function clickZmc(){
+  const earned=1+clickBonus()+walletClickBonus();
+  zmcScore+=earned;state.zmc+=earned;state.bankBalance=Number(state.bankBalance||0)+earned;state.zmcTotal++;
+  state.zmcBest=Math.max(state.zmcBest,zmcScore);
+  const coin=document.getElementById('zmcCoin');
+  if(coin){
+    coin.classList.remove('coin-pop');void coin.offsetWidth;coin.classList.add('coin-pop');
+    const pop=document.createElement('span');pop.className='coin-float';pop.textContent='+'+earned+' ZMC';
+    coin.parentElement.appendChild(pop);setTimeout(()=>pop.remove(),750);
+  }
+  save();
+  const balance=document.getElementById('marketBalance');
+  if(balance){balance.textContent=Number(state.bankBalance||0).toLocaleString('ru-RU')+' ZMC';balance.classList.remove('balance-pop');void balance.offsetWidth;balance.classList.add('balance-pop')}
+  renderZmc();
+}
+
+function showPage(id) {
+  if (id === 'shop') {
+    try { renderMarket(); } catch (error) {
+      const root = document.getElementById('shopCatalog');
+      if (root) root.innerHTML = '<div class="empty">Не удалось загрузить каталог. Перезагрузи страницу.</div>';
+      console.error('ZUMO Market render error:', error);
+    }
+  }
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.toggle('active', page.id === id);
+  });
+  document.querySelectorAll('[data-page]').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('[data-page]').forEach(button => {
+  button.addEventListener('click', () => showPage(button.dataset.page));
+});
+
+function saveName() {
+  const input = document.getElementById('playerName');
+  const name = input.value.trim();
+  if (!name) {
+    alert('Введи имя игрока.');
+    return;
+  }
+  state.name = name;
+  save();
+  alert('Имя сохранено!');
+}
+
+function createEvent() {
+  const title = document.getElementById('newTitle').value.trim();
+  const desc = document.getElementById('newDesc').value.trim();
+  const reward = Math.max(0, Number(document.getElementById('newReward').value) || 0);
+  if (!title || !desc) {
+    alert('Заполни название и описание.');
+    return;
+  }
+  state.events.push({id:Date.now(),title,desc,reward,joined:false});
+  document.getElementById('newTitle').value = '';
+  document.getElementById('newDesc').value = '';
+  save();
+  alert('Соревнование добавлено в демо-версию.');
+}
+
+function joinEvent(id) {
+  const event = state.events.find(item => item.id === id);
+  if (event) {
+    event.joined = true;
+    save();
+    alert('Ты записан! После выполнения задания отправь результат.');
+  }
+}
+
+function submitResult(id) {
+  const event = state.events.find(item => item.id === id);
+  if (!event) return;
+  const result = prompt('Опиши свой результат для администратора:');
+  if (result && result.trim()) {
+    state.submissions.push({
+      id:Date.now(),
+      event:event.title,
+      player:state.name,
+      result:result.trim(),
+      reward:event.reward,
+      done:false
+    });
+    save();
+    alert('Результат сохранён в этом браузере. Для реальной отправки нужна общая база данных.');
+  }
+}
+
+function buy(id) {
+  const product = catalog.find(item => item.id === id);
+  if (!product || state.owned.includes(id)) return;
+  if (Number(state.zmc||0) < product.price) { alert('Недостаточно ZMC.'); return; }
+  state.zmc = Number(state.zmc||0) - product.price;
+  state.owned.push(id);
+  // Purchased profile items are equipped immediately, so the purchase has a visible effect.
+  equipCatalogState(id);
+  save();
+  alert('Покупка оформлена и предмет сразу применён к профилю.');
+}
+function isCatalogEquipped(id){return id==='elite'?state.equippedTitle==='elite':id==='lime'?state.equippedProfileStyle==='lime':id==='spark'?state.equippedProfileBadge==='spark':(state.equippedCatalog||[]).includes(id)}
+function equipCatalogState(id){
+  if(id==='elite')state.equippedTitle='elite';
+  else if(id==='lime')state.equippedProfileStyle='lime';
+  else if(id==='spark')state.equippedProfileBadge='spark';
+  if(!Array.isArray(state.equippedCatalog))state.equippedCatalog=[];
+  if(!state.equippedCatalog.includes(id))state.equippedCatalog.push(id);
+}
+function equipCatalogItem(id){const item=catalog.find(x=>x.id===id);if(!item||!state.owned.includes(id))return;equipCatalogState(id);save();renderMarket();alert('Предмет применён: изменения отображаются в профиле.');}
+function removeCatalogItem(id){
+  if(id==='elite')state.equippedTitle='';
+  else if(id==='lime')state.equippedProfileStyle='';
+  else if(id==='spark')state.equippedProfileBadge='';
+  state.equippedCatalog=(state.equippedCatalog||[]).filter(x=>x!==id);
+  save();renderMarket();
+}
+function renderProfileAppearance(){
+  const plate=document.getElementById('profileNameplate');
+  if(plate)plate.className='profile-nameplate'+(state.equippedProfileStyle==='lime'?' style-lime':'')+(state.equippedProfileBadge==='spark'?' badge-spark':'');
+  const nick=document.getElementById('profileNick');
+  if(nick){const z=getActiveZumi();nick.innerHTML=`${z?mascot(z.color,'small'):''}<b>${esc(state.name)}</b>${state.verified?'<span class="verified-check" title="Подтверждённый профиль ZUMO" aria-label="Синяя галочка">✓</span>':''}`;}
+  const title=document.getElementById('profileTitle');if(title)title.innerHTML=state.equippedTitle==='elite'?'<span class="profile-title">✦ ЭЛИТА</span>':'';
+  const badge=document.getElementById('profileBadge');if(badge)badge.innerHTML=state.equippedProfileBadge==='spark'?'<span class="profile-badge"><span class="profile-spark">✦</span> ИСКРА</span>':'';
+  const role=document.getElementById('profileRoleTag');if(role)role.textContent=state.profileRole||'ZUMO PLAYER';
+}
+
+function approve(id, win) {
+  const submission = state.submissions.find(item => item.id === id);
+  if (!submission || submission.done) return;
+  submission.done = true;
+  if (win) {
+    state.elo += 5;
+    state.wins++;
+    state.coins += submission.reward;
+  } else {
+    state.elo = Math.max(0, state.elo - 8);
+    state.losses++;
+  }
+  save();
+}
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[char]));
+}
+
+const wallets=[
+{id:'wallet-basic',name:'Basic Wallet',price:0,style:'basic',desc:'Классический кошелёк ZUMO'},
+{id:'wallet-lime',name:'Lime Wallet',price:150,style:'lime',desc:'Лаймовый фирменный стиль'},
+{id:'wallet-neon',name:'Neon Wallet',price:400,style:'neon',desc:'Яркий неоновый кошелёк'},
+{id:'wallet-elite',name:'Elite Wallet',price:800,style:'elite',desc:'Премиальный металлический блеск'},
+{id:'wallet-prism',name:'Prism Wallet',price:1400,style:'prism',desc:'Переливающийся премиум-дизайн'},
+{id:'wallet-cashback',name:'Cashback Wallet',price:5000,style:'neon',desc:'Особый кошелёк: с любым Zumi, прикреплённым к нему, даёт скидку 5% на покупки. С картой ZUMOBANK Cashback общая скидка становится 12%.'}];
+const cards=[
+{id:'card-basic',name:'Basic Card',price:0,style:'basic',desc:'Стартовая карта ZUMOBANK'},
+{id:'card-lime',name:'ZUMOBANK Lime',price:200,style:'lime',desc:'Лаймовый банковский стиль'},
+{id:'card-black',name:'ZUMOBANK Black',price:450,style:'black',desc:'Матовый чёрный металл'},
+{id:'card-gold',name:'ZUMOBANK Gold',price:900,style:'gold',desc:'Золотое покрытие'},
+{id:'card-prism',name:'ZUMOBANK Premium',price:1600,style:'prism',desc:'Переливающийся металлический эффект'}];
+if(!cards.some(x=>x.id==='cashback-card'))cards.push({id:'cashback-card',name:'ZUMOBANK Cashback',price:5000,style:'gold',desc:'Игровая карта Cashback: даёт 10% выгоды на покупки, из которых 3% составляет игровая комиссия. Итоговая скидка 7%; вместе с Cashback Wallet и прикреплённым Zumi общая скидка 12%.'});
+ensureWalletCards();
+const zumis=[
+{id:'sprout',name:'Sprout',rarity:'Обычный',price:0,color:'green',ability:'Кошелёк: +1 ZMC каждые 20 кликов',bonusType:'none',bonus:0,desc:'Стартовый спутник. Если прикрепить к кошельку, приносит +1 ZMC каждые 20 кликов.'},
+{id:'dash',name:'Dash',rarity:'Необычный',price:180,color:'blue',ability:'Кликер: +1 ZMC за клик · Кошелёк: +1 каждые 10 кликов',bonusType:'click',bonus:1,desc:'Ускоряет сбор монет. Прикреплённый к кошельку, дополнительно приносит +1 ZMC каждые 10 кликов.'},
+{id:'bloom',name:'Bloom',rarity:'Редкий',price:350,color:'purple',ability:'Кликер: +2 ZMC каждые 10 кликов · Кошелёк: +2 каждые 10 кликов',bonusType:'future',bonus:0,desc:'Прикреплённый к кошельку Bloom приносит +2 ZMC каждые 10 кликов.'},
+{id:'ember',name:'Ember',rarity:'Эпический',price:650,color:'red',ability:'+2 ZMC за клик · Кошелёк: +1 каждые 8 кликов',bonusType:'click',bonus:2,desc:'Даёт +2 ZMC за каждый клик. В кошельке дополнительно приносит +1 ZMC каждые 8 кликов.'},
+{id:'aurum',name:'Aurum',rarity:'Золотой',price:1100,color:'gold',ability:'+3 ZMC за клик · Кошелёк: +3 каждые 10 кликов',bonusType:'click',bonus:3,desc:'Золотой коллекционный Zumi: +3 ZMC за клик и дополнительный бонус кошелька.'},
+{id:'nova',name:'Nova',rarity:'Легендарный',price:1900,color:'purple',ability:'Кликер: +2 ZMC каждые 5 кликов · Кошелёк: +2 каждые 5 кликов',bonusType:'future',bonus:0,desc:'Легендарный Nova приносит +2 ZMC каждые 5 кликов, если прикреплён к кошельку.'},
+{id:'platinum',name:'Platinum',rarity:'Платиновый',price:3500,color:'platinum',ability:'+5 ZMC за клик · Кошелёк: +5 каждые 5 кликов',bonusType:'click',bonus:5,desc:'Платиновый Zumi: +5 ZMC за каждый клик и дополнительный бонус кошелька.'},
+{id:'rare-zumi',name:'Rare Zumi',rarity:'Редкий',price:3000,color:'blue',ability:'Сила: +3 ZMC каждые 7 кликов',bonusType:'click',bonus:3,desc:'Редкий системный Zumi. Его сила приносит +3 ZMC на каждом 7-м клике; при привязке к кошельку открывается дополнительный бонус.'},
+{id:'epic-zumi',name:'Epic Zumi',rarity:'Эпический',price:6000,color:'purple',ability:'Сила: +4 ZMC каждые 6 кликов',bonusType:'click',bonus:4,desc:'Эпический системный Zumi. Его сила приносит +4 ZMC на каждом 6-м клике; при привязке к кошельку открывается дополнительный бонус.'},
+{id:'legend-zumi',name:'Legendary Zumi',rarity:'Легендарный',price:10000,color:'gold',ability:'Сила: +6 ZMC каждые 5 кликов',bonusType:'click',bonus:6,desc:'Легендарный системный Zumi. Его сила приносит +6 ZMC на каждом 5-м клике; при привязке к кошельку открывается дополнительный бонус.'},
+{id:'mega-zumi',name:'Mega-Zumi',rarity:'Мифический',price:15000,color:'mega',ability:'+8 ZMC за клик · усиление: +5 ZMC каждые 5 кликов при привязке к кошельку',bonusType:'click',bonus:8,desc:'Мощный Zumi с насыщенно-синим переливающимся алмазным корпусом. Даёт +8 ZMC за каждый клик и +5 ZMC каждые 5 кликов при привязке к кошельку.'},
+{id:'platinum-zumi',name:'Platinum-Zumi',rarity:'Платиновый',price:22000,color:'platinum',ability:'+10 ZMC каждые 3 клика · бонус кошелька +8 каждые 5 кликов',bonusType:'future',bonus:0,desc:'Отдельная платиновая форма с серебристым металлическим блеском. При привязке к кошельку приносит +8 ZMC каждые 5 кликов.'}];
+let shopTab='wallets';
+function mascot(color='green',size='large'){return `<span class="zumi ${color} ${size}"><i class="zumi-eye"></i><i class="zumi-eye"></i></span>`}
+function setShopTab(tab){shopTab=tab;closeProduct();document.querySelectorAll('[data-shop-tab]').forEach(b=>b.classList.toggle('active',b.dataset.shopTab===tab));renderMarket()}
+function productArt(item,type){
+  return type==='wallets'
+    ? `<div class="wallet-art ${item.style}">ZUMO</div>`
+    : `<div class="card-art ${item.style}"><span>ZUMOBANK</span><strong>${item.name}</strong><span>•••• 0000</span></div>`;
+}
+const nftCatalog=[
+ {id:'nft_sprout_chibi',name:'Sprout Chibi',kind:'Зумо',rarity:'Обычная',price:12000,supply:500,art:'sprout',value:9000,desc:'Маленький лаймовый Зумо с мягким чиби-дизайном.'},
+ {id:'nft_neon_chibi',name:'Neon Runner',kind:'Зумо',rarity:'Редкая',price:28000,supply:250,art:'neon',value:22000,desc:'Неоновый чиби-Зумо с яркими световыми деталями.'},
+ {id:'nft_royal_chibi',name:'Royal Zumo',kind:'Зумо',rarity:'Эпическая',price:65000,supply:100,art:'royal',value:52000,desc:'Королевский чиби-образ с золотыми элементами.'},
+ {id:'nft_void_chibi',name:'Void Chibi',kind:'Зумо',rarity:'Легендарная',price:140000,supply:40,art:'void',value:112000,desc:'Редкий космический образ из лимитированной серии.'},
+ {id:'nft_eclipse_chibi',name:'Eclipse One',kind:'Зумо',rarity:'Мифическая',price:320000,supply:12,art:'eclipse',value:256000,desc:'Коллекционный дизайн с эффектом затмения.'},
+ {id:'nft_frost_bg',name:'Frost City',kind:'Фон',rarity:'Редкая',price:35000,supply:180,art:'frost-city',value:28000,desc:'Зимний фон ночного города.'},
+ {id:'nft_prism_bg',name:'Prism Galaxy',kind:'Фон',rarity:'Эпическая',price:85000,supply:75,art:'prism-galaxy',value:68000,desc:'Переливающийся космический фон.'},
+ {id:'nft_santa_zumo',name:'Santa Zumo',kind:'Ивент · Зумо',rarity:'Ивентовая · Легендарная',price:180000,supply:50,art:'santa',value:144000,desc:'Новогодний чиби-Зумо в костюме Деда Мороза.'},
+ {id:'nft_santa_bg',name:'Santa Night',kind:'Ивент · Фон',rarity:'Ивентовая · Эпическая',price:90000,supply:80,art:'santa-night',value:72000,desc:'Праздничный фон со снегом и огнями.'},
+ {id:'nft_santa_frame',name:'Santa Frame',kind:'Ивент · Рамка',rarity:'Ивентовая · Легендарная',price:210000,supply:30,art:'santa-frame',value:168000,desc:'Сезонная 3D-рамка профиля с ледяными деталями.'}
+];
+function nftVisual(item){
+ const id=item.art; const isZumo=['sprout','neon','royal','void','eclipse','santa'].includes(id);
+ if(!isZumo){
+  const scenes={
+   'frost-city':`<svg class="nft-visual" viewBox="0 0 180 140" aria-hidden="true"><defs><linearGradient id="icebg" x2="0" y2="1"><stop stop-color="#263e68"/><stop offset="1" stop-color="#101b31"/></linearGradient></defs><rect x="3" y="3" width="174" height="134" rx="17" fill="url(#icebg)"/><path d="M0 105L25 65 43 90 68 45 93 93 120 58 151 92 180 60V140H0Z" fill="#8ac9ef" opacity=".55"/><path d="M0 116L40 95 70 111 105 82 145 110 180 90V140H0Z" fill="#d5f3ff" opacity=".8"/><g fill="#fff"><circle cx="28" cy="30" r="3"/><circle cx="75" cy="24" r="2"/><circle cx="145" cy="35" r="3"/><circle cx="116" cy="18" r="2"/></g></svg>`,
+   'prism-galaxy':`<svg class="nft-visual" viewBox="0 0 180 140"><defs><radialGradient id="gal"><stop stop-color="#d4a9ff"/><stop offset=".55" stop-color="#6048a5"/><stop offset="1" stop-color="#11182d"/></radialGradient></defs><rect x="3" y="3" width="174" height="134" rx="17" fill="url(#gal)"/><ellipse cx="90" cy="72" rx="68" ry="20" fill="none" stroke="#9ce9ff" stroke-width="5" transform="rotate(-25 90 72)"/><circle cx="90" cy="70" r="22" fill="#f2d6ff"/><g fill="#fff"><circle cx="28" cy="30" r="2"/><circle cx="145" cy="38" r="3"/><circle cx="48" cy="105" r="2"/><circle cx="142" cy="105" r="2"/></g></svg>`,
+   'santa-night':`<svg class="nft-visual" viewBox="0 0 180 140"><defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#263b69"/><stop offset="1" stop-color="#11182b"/></linearGradient></defs><rect x="3" y="3" width="174" height="134" rx="17" fill="url(#night)"/><circle cx="139" cy="32" r="18" fill="#f3e7c0"/><path d="M0 112L35 75 55 105 84 61 113 108 146 73 180 106V140H0Z" fill="#183b38"/><path d="M84 92L66 116H102Z" fill="#b9e5e9"/><path d="M84 70L70 96H98Z" fill="#d8f4e8"/><g fill="#fff"><circle cx="28" cy="28" r="2"/><circle cx="54" cy="48" r="2"/><circle cx="118" cy="19" r="2"/><circle cx="157" cy="68" r="2"/></g></svg>`,
+   'santa-frame':`<svg class="nft-visual" viewBox="0 0 180 140"><rect x="22" y="8" width="136" height="124" rx="25" fill="#173b32" stroke="#e9f8ff" stroke-width="5"/><rect x="30" y="16" width="120" height="108" rx="19" fill="none" stroke="#a8dff0" stroke-width="4"/><path d="M22 30L35 8 48 30M132 8L145 30 158 8M22 110L35 132 48 110M132 110L145 132 158 110" fill="#d9f4ff"/><g fill="#fff"><circle cx="35" cy="38" r="3"/><circle cx="145" cy="38" r="3"/><circle cx="35" cy="102" r="3"/><circle cx="145" cy="102" r="3"/></g><text x="90" y="77" text-anchor="middle" font-size="19" font-weight="900" fill="#d8f4ff">Z</text></svg>`
+  }; return scenes[id]||'';
+ }
+ const cfg={
+  sprout:{coat:'#8fd943',trim:'#e6ffad',extra:''},
+  neon:{coat:'#163c3b',trim:'#35f0dc',extra:'<path d="M58 67L90 47 122 67" fill="none" stroke="#43fff0" stroke-width="5"/><path d="M54 84H126" stroke="#43fff0" stroke-width="4"/>'},
+  royal:{coat:'#563b91',trim:'#ffd66b',extra:'<path d="M67 28L73 10 88 24 101 8 111 29Z" fill="#f5c84f" stroke="#fff0a8" stroke-width="3"/>'},
+  void:{coat:'#28213f',trim:'#b69cff',extra:'<path d="M60 64Q90 42 120 64" fill="none" stroke="#a98aff" stroke-width="6"/><circle cx="90" cy="48" r="7" fill="#d5c7ff"/>'},
+  eclipse:{coat:'#292b39',trim:'#f1cf75',extra:'<circle cx="90" cy="42" r="24" fill="none" stroke="#f2d477" stroke-width="5"/><path d="M90 18A24 24 0 0 1 90 66Z" fill="#f2d477" opacity=".7"/>'},
+  santa:{coat:'#c93236',trim:'#fff1df',extra:'<path d="M62 36L70 9Q91 0 111 13L119 36Z" fill="#c93236" stroke="#fff1df" stroke-width="4"/><path d="M70 10Q91 1 111 13" stroke="#fff1df" stroke-width="8" stroke-linecap="round"/><circle cx="112" cy="13" r="7" fill="#fff"/>'}
+ }[id]||{coat:'#8fd943',trim:'#e6ffad',extra:''};
+ return `<svg class="nft-visual" viewBox="0 0 180 150" role="img" aria-label="Иллюстрация ${item.name}"><defs><linearGradient id="suit-${id}" x2="0" y2="1"><stop stop-color="${cfg.trim}"/><stop offset=".35" stop-color="${cfg.coat}"/><stop offset="1" stop-color="#18251b"/></linearGradient></defs><ellipse cx="90" cy="137" rx="47" ry="7" fill="#000" opacity=".28"/><path class="limb" d="M67 91L48 108M113 91L132 108"/><path class="limb" d="M78 116L73 132M102 116L107 132"/><path class="shoe" d="M59 128Q72 124 80 132L81 139H57Q52 135 59 128ZM100 132Q108 124 121 128L123 139H99Z"/><path d="M61 69Q90 55 119 69L113 113Q90 126 67 113Z" fill="url(#suit-${id})" stroke="${cfg.trim}" stroke-width="3"/><path d="M74 75L90 92 106 75" fill="none" stroke="${cfg.trim}" stroke-width="4"/><path class="body" d="M90 16C65 16 53 35 56 60C58 82 72 91 90 91C108 91 122 82 124 60C127 35 115 16 90 16Z"/><path class="shine" d="M69 37Q74 22 87 23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><ellipse class="eye" cx="78" cy="55" rx="4.5" ry="7"/><ellipse class="eye" cx="102" cy="55" rx="4.5" ry="7"/><circle class="shine" cx="79" cy="52" r="1.7"/><circle class="shine" cx="103" cy="52" r="1.7"/><path d="M83 69Q90 75 97 69" fill="none" stroke="#34512a" stroke-width="3" stroke-linecap="round"/>${cfg.extra}<path d="M47 106Q40 108 40 115Q46 121 54 115L59 109M126 109L131 115Q139 121 145 115Q145 108 133 106" fill="${cfg.trim}" stroke="${cfg.coat}" stroke-width="3"/></svg>`;
+}
+function nftOwned(id){return state.nftOwned.find(x=>x.id===id)}
+function nftRemaining(item){return Math.max(0,item.supply-Number(state.nftMinted[item.id]||0))}
+function nftCard(item,owned=false){const left=nftRemaining(item);return `<div class="nft-card rarity-${item.rarity.toLowerCase().split(' ')[0]}"><div class="nft-art">${nftVisual(item)}<small>${item.kind}</small></div><div class="nft-meta"><span class="nft-rarity">${item.rarity}</span><span class="nft-stock">${owned?'В КОЛЛЕКЦИИ':`Тираж: ${left}/${item.supply}`}</span></div><b>${item.name}</b><p class="muted">${item.desc}</p>${owned?`<button class="secondary" onclick="showNftDetails('${item.id}')">Открыть NFT</button>`:`<div class="row"><strong>${item.price.toLocaleString('ru-RU')} ZMC</strong><button class="action" ${left<=0?'disabled':''} onclick="buyNft('${item.id}')">${left<=0?'Распродано':'Купить'}</button></div>`}</div>`}
+function renderNftShop(){const root=document.getElementById('shopCatalog');if(!root)return;root.innerHTML=`<div class="nft-intro"><div><span class="section-kicker">ZUMO COLLECTIBLES</span><h2>Чиби NFT-магазин</h2><p class="muted">Лимитированные внутриигровые коллекции. Цены указаны в ZMC.</p></div><div class="nft-gem">💠</div></div><div class="product-grid nft-grid">${nftCatalog.map(x=>nftCard(x,!!nftOwned(x.id))).join('')}</div><p class="muted" style="font-size:11px">В офлайн-версии тираж учитывается только в сохранении этого профиля на устройстве. Общий мировой лимит коллекции появится с сервером.</p>`;}
+function renderNftCollection(){
+ const root=document.getElementById('profileNftCollection');
+ const items=state.nftOwned||[];
+ const count=document.getElementById('profileNftCount');
+ if(count)count.textContent=items.length+' NFT';
+ if(root)root.innerHTML=items.length?items.map(x=>{const item=nftCatalog.find(n=>n.id===x.id);return item?`<div class="nft-inventory-item">${nftVisual(item)}<b>${item.name}</b><small>${item.rarity}</small><button class="secondary" onclick="showNftDetails('${item.id}')">Управлять</button></div>`:''}).join(''):'<div class="empty">Коллекция пока пуста. Загляни в NFT-магазин!</div>';
+ renderNftEquipped();
+}
+function renderNftEquipped(){
+ const profileItem=nftCatalog.find(x=>x.id===state.equippedProfileNft);
+ const activeCard=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0];const attachedCardNft=activeCard?(state.cardNftAttachments[activeCard.uid]||state.equippedCardNft):state.equippedCardNft;const cardItem=nftCatalog.find(x=>x.id===attachedCardNft);
+ let host=document.getElementById('profileNftEquipped');
+ const nameplate=document.getElementById('profileNameplate');
+ if(!host&&nameplate){host=document.createElement('div');host.id='profileNftEquipped';host.className='profile-nft-equipped';nameplate.insertAdjacentElement('afterend',host)}
+ if(host){host.innerHTML=profileItem?`${nftVisual(profileItem)}<div><b>На профиле: ${profileItem.name}</b><small>${profileItem.kind} · NFT экипирован</small><button class="secondary" style="margin-top:6px" onclick="unequipNft('profile')">Снять с профиля</button></div>`:'<div><b>Профиль без NFT-оформления</b><small>Выбери NFT из коллекции и прикрепи к профилю</small></div>';}
+ const visual=document.getElementById('bankCardVisual');
+ if(visual){const old=visual.querySelector('.bank-card-nft');if(old)old.remove();if(cardItem){const badge=document.createElement('div');badge.className='bank-card-nft';badge.title='NFT на активной карте: '+cardItem.name;badge.innerHTML=nftVisual(cardItem);visual.appendChild(badge)}}
+}
+
+function buyNft(id){const item=nftCatalog.find(x=>x.id===id);if(!item||nftOwned(id))return;if(nftRemaining(item)<=0){alert('Этот лимитированный тираж закончился.');return}if(Number(state.bankBalance||0)<item.price){alert('На активной карте недостаточно ZMC.');return}state.bankBalance-=item.price;state.zmc=Math.max(0,Number(state.zmc||0)-item.price);state.nftMinted[id]=Number(state.nftMinted[id]||0)+1;state.nftOwned.push({id,acquiredAt:Date.now(),topupUsed:false});state.bankHistory.unshift({msg:`Покупка NFT ${item.name}: −${item.price.toLocaleString('ru-RU')} ZMC`,date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);save();renderBank();renderNftShop();renderNftCollection();}
+function showNftDetails(id){
+ const item=nftCatalog.find(x=>x.id===id),owned=nftOwned(id);if(!item||!owned)return;
+ if(shopTab!=='nft'){showPage('shop');setShopTab('nft')}
+ const canTopup=!owned.topupUsed,fee=Math.ceil(item.value*.05),net=item.value-fee;
+ const target=document.getElementById('shopCatalog');if(!target)return;
+ const old=document.getElementById('nftSelectedDetail');if(old)old.remove();
+ const profileActive=state.equippedProfileNft===id||(item.id==='nft_santa_frame'&&state.equippedFrame==='frame-newyear');
+ const activeCard=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0];const cardActive=!!activeCard&&(state.cardNftAttachments[activeCard.uid]||state.equippedCardNft)===id;
+ target.insertAdjacentHTML('beforeend',`<div class="product-detail nft-detail" id="nftSelectedDetail"><div class="nft-detail-art">${nftVisual(item)}</div><div><span class="nft-rarity">${item.rarity}</span><h2>${item.name}</h2><p class="muted">${item.desc}</p><p>Игровая оценка: <b>${item.value.toLocaleString('ru-RU')} ZMC</b></p><div class="nft-detail-actions"><button class="action" onclick="equipNft('${id}','profile')">${profileActive?'Уже на профиле':'Прикрепить к профилю'}</button><button class="action" onclick="equipNft('${id}','card')">${cardActive?'Уже на карте':'Прикрепить к карте'}</button></div>${profileActive||cardActive?`<div class="nft-detail-actions"><button class="secondary" onclick="unequipNft('${profileActive?'profile':'card'}')">Снять с ${profileActive?'профиля':'карты'}</button></div>`:''}<p class="muted" style="margin-top:12px">${canTopup?`Также можно один раз конвертировать NFT в пополнение: комиссия 5% (${fee.toLocaleString('ru-RU')} ZMC), на активную карту поступит ${net.toLocaleString('ru-RU')} ZMC. После этого NFT останется в коллекции, но повторное пополнение будет недоступно.`:'Пополнение этим NFT уже использовано. NFT остаётся в коллекции и может быть прикреплён к профилю или карте.'}</p>${canTopup?`<button class="secondary" onclick="topupWithNft('${id}')">Пополнить активную карту (−5%)</button>`:''}</div></div>`);
+ }
+function equipNft(id,where){const item=nftCatalog.find(x=>x.id===id);if(!item||!nftOwned(id))return;
+ if(where==='profile'){
+  if(item.id==='nft_santa_frame'){if(state.equippedFrame!=='frame-newyear')state.nftPreviousFrame=state.equippedFrame||'frame-basic';if(!state.ownedFrames.includes('frame-newyear'))state.ownedFrames.push('frame-newyear');state.equippedFrame='frame-newyear';}
+  state.equippedProfileNft=id;
+ }else if(where==='card'){const active=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0];if(!active){alert('Сначала добавь карту в кошелёк.');return}state.cardNftAttachments[active.uid]=id;state.equippedCardNft=id;}
+ save();renderProfileAvatar();renderBank();renderNftCollection();showNftDetails(id);
+}
+function unequipNft(where){if(where==='profile'){const current=nftCatalog.find(x=>x.id===state.equippedProfileNft);state.equippedProfileNft='';if(current&&current.id==='nft_santa_frame'&&state.equippedFrame==='frame-newyear')state.equippedFrame=state.nftPreviousFrame||'frame-basic';state.nftPreviousFrame='';}else if(where==='card'){const active=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0];if(active)delete state.cardNftAttachments[active.uid];state.equippedCardNft='';}save();renderProfileAvatar();renderBank();renderNftCollection();if(shopTab==='nft')renderNftShop();}
+function topupWithNft(id){const item=nftCatalog.find(x=>x.id===id),owned=nftOwned(id);if(!item||!owned||owned.topupUsed)return;const fee=Math.ceil(item.value*.05),net=item.value-fee;owned.topupUsed=true;state.bankBalance=Number(state.bankBalance||0)+net;state.zmc=Number(state.zmc||0)+net;state.bankHistory.unshift({msg:`NFT ${item.name}: пополнение +${net.toLocaleString('ru-RU')} ZMC · комиссия ${fee.toLocaleString('ru-RU')} ZMC`,date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);save();renderBank();renderNftShop();renderNftCollection();showNftDetails(id);alert(`На активную карту зачислено ${net.toLocaleString('ru-RU')} ZMC. Комиссия: ${fee.toLocaleString('ru-RU')} ZMC. NFT остался в коллекции.`)}
+
+function openNftTopup(){showPage('shop');setShopTab('nft');const owned=(state.nftOwned||[]).find(x=>!x.topupUsed);if(owned)setTimeout(()=>showNftDetails(owned.id),0);else alert('Пополнение через NFT: сначала купи NFT в магазине и открой его в коллекции.');}
+
+function renderMarket(){
+  const root=document.getElementById('shopCatalog');if(!root)return;
+  const bot=document.getElementById('botMarket');if(bot)bot.style.display=shopTab==='market'?'block':'none';if(shopTab==='market'){root.innerHTML='';renderBotMarket();return}if(bot)bot.innerHTML='';
+  const bal=document.getElementById('marketBalance');if(bal)bal.textContent=Number(state.bankBalance||0).toLocaleString('ru-RU')+' ZMC';
+  const detail=document.getElementById('productDetail');
+  if(shopTab==='nft'){renderNftShop();renderNftCollection();return}else if(shopTab==='wallets'||shopTab==='cards'){
+    const arr=shopTab==='wallets'?wallets:cards;
+    root.innerHTML=`<div class="product-grid">${arr.map(x=>{
+      const owned=state.owned.includes(x.id)||x.price===0;
+      const selected=(shopTab==='wallets'?state.walletSkin:state.cardSkin)===x.id;
+      return `<div class="product-card" onclick="openProduct('${shopTab}','${x.id}')">
+        <div class="product-visual">${productArt(x,shopTab)}</div>
+        <b>${x.name}</b><p class="muted" style="font-size:12px;min-height:32px">${x.desc}</p>
+        <div class="row"><span class="tag">${x.price===0?'БЕСПЛАТНО':x.price+' ZMC'}</span><span class="muted" style="font-size:11px">${selected?'НАДЕТО':owned?'КУПЛЕНО':'ВИТРИНА'}</span></div>
+        <button class="secondary" style="width:100%;margin-top:10px" onclick="event.stopPropagation();openProduct('${shopTab}','${x.id}')">Посмотреть</button>
+      </div>`;
+    }).join('')}</div>`;
+  }else if(shopTab==='zumi'){
+    root.innerHTML=`<div class="product-grid">${zumis.map(z=>{
+      const owned=hasZumi(z.id),active=state.activeZumi===z.id;
+      return `<div class="product-card zumi-card">
+        <div class="product-visual">${mascot(z.color,'large')}</div><b>${z.name}</b>
+        <p class="muted" style="font-size:12px">${z.rarity}</p>
+        <div class="tag">${z.price===0?'БЕСПЛАТНО':z.price+' ZMC'}</div>
+        <p class="muted" style="font-size:12px;min-height:34px">${z.ability}</p>
+        <button type="button" class="action zumi-open-btn" style="width:100%;touch-action:manipulation" onclick="openZumi('${z.id}')">${owned?'Открыть':'Подробнее / Купить'}</button>
+        <span class="muted" style="font-size:11px">${active?'АКТИВЕН':owned?'ЕСТЬ В КОЛЛЕКЦИИ':'НОВИНКА'}</span>
+      </div>`;
+    }).join('')}</div><div id="zumiDetail" aria-live="polite"></div>`;
+  }else if(shopTab==='frames'){
+    root.innerHTML=`<div class="product-grid">${profileFrames.map(f=>{const owned=state.ownedFrames.includes(f.id),active=state.equippedFrame===f.id;return `<div class="product-card"><div class="product-visual"><div class="avatar-shell ${f.id}" style="margin:auto">${state.avatarDataUrl?`<img src="${state.avatarDataUrl}" alt="Предпросмотр фото">`:'🍋'}</div></div><b>${f.name}</b><p class="muted">${f.rarity}</p><span class="tag">${f.price?f.price+' ZMC':'БЕСПЛАТНО'}</span>${f.promoOnly&&!owned?'<span class="tag" style="display:block;margin-top:9px">ТОЛЬКО ПО ПРОМОКОДУ</span>':`<button class="action" style="width:100%;margin-top:9px" onclick="${owned?`equipFrame('${f.id}')`:`buyFrame('${f.id}')`}">${active?'НАДЕТА':owned?'Применить':'Купить'}</button>`}</div>`}).join('')}</div>`;
+  }else{
+    root.innerHTML=`<div id="shopItems"></div>`;
+    document.getElementById('shopItems').innerHTML=catalog.map(product=>{const owned=state.owned.includes(product.id),equipped=isCatalogEquipped(product.id);return `<div class="card row">
+      <div style="flex:1;min-width:0"><b>${product.name}</b><div class="muted">${product.desc}</div><span class="tag">${product.price} ZMC</span><div class="muted" style="font-size:11px;margin-top:5px">${equipped?'ПРИМЕНЕНО ✓':owned?'КУПЛЕНО':'ВИТРИНА'}</div></div>
+      ${owned?`<button class="${equipped?'secondary':'action'}" onclick="${equipped?'removeCatalogItem':'equipCatalogItem'}('${product.id}')">${equipped?'Снять':'Применить'}</button>`:`<button class="secondary" onclick="buy('${product.id}')">Купить</button>`}
+    </div>`}).join('');
+  }
+  if(detail && shopTab!=='wallets' && shopTab!=='cards')detail.innerHTML='';
+}
+// ZUMI: единая проверка владения, просмотр карточки, покупка и экипировка.
+function hasZumi(id){return id==='sprout'||state.zumiOwned.includes(id)}
+function openZumi(id){
+  const z=zumis.find(item=>item.id===id);if(!z)return;
+  const owned=hasZumi(id),active=state.activeZumi===id;
+  const detail=document.getElementById('zumiDetail');if(!detail)return;
+  detail.innerHTML=`<div class="product-detail" style="margin-top:18px">
+    <div class="row"><span class="tag">${z.rarity.toUpperCase()}</span><button type="button" class="secondary" onclick="closeZumiDetail()">Закрыть ✕</button></div>
+    <div class="detail-art" style="display:flex;justify-content:center;align-items:center;min-height:150px">${mascot(z.color,'large')}</div>
+    <h2>${z.name}</h2><p class="muted">${z.desc}</p>
+    <div class="row"><b style="color:var(--lime)">${z.price===0?'Бесплатно':z.price+' ZMC'}</b><span class="muted">${active?'Уже активен':owned?'В твоей коллекции':'Можно приобрести'}</span></div>
+    <p><b>Способность:</b> ${z.ability}</p>
+    <p class="muted"><b>Сила Zumi:</b> ${z.ability}. <b>Бонус кошелька:</b> ${walletPerkText(z.id)}. Прикрепи Zumi к кошельку в профиле, чтобы получать дополнительный бонус.</p>
+    <p class="muted">Покупка оплачивается монетами ZMC из кликера — обычные монеты профиля не списываются.</p>
+    <div class="detail-actions">
+      ${!owned?`<button type="button" class="action" onclick="buyZumi('${z.id}')">${z.price===0?'Забрать бесплатно':'Купить за '+z.price+' ZMC'}</button>`:active?'<button type="button" class="secondary" disabled>Активен ✓</button>':`<button type="button" class="action" onclick="equipZumi('${z.id}')">Выбрать Zumi</button>`}
+      ${owned?`<button type="button" class="secondary" onclick="equipWalletZumi('${z.id}')">${state.walletZumi===z.id?'✓ Прикреплён к кошельку':'Прикрепить к кошельку'}</button>`:''}
+      <button type="button" class="secondary" onclick="showPage('profile')">Открыть профиль</button>
+    </div>
+  </div>`;
+  detail.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeZumiDetail(){const d=document.getElementById('zumiDetail');if(d)d.innerHTML=''}
+function buyZumi(id){
+  const z=zumis.find(item=>item.id===id);
+  if(!z){alert('Не удалось найти этого Zumi. Обнови страницу и попробуй снова.');return}
+  if(hasZumi(id)){openZumi(id);return}
+  const price=Math.max(0,Number(z.price)||0);
+  if(Number(state.bankBalance||0)<price){alert('Недостаточно ZMC на игровой карте. Заработай ещё немного в кликере.');return}
+  state.bankBalance=Number(state.bankBalance||0)-price;state.zmc=Math.max(0,Number(state.zmc||0)-price);
+  if(!Array.isArray(state.zumiOwned))state.zumiOwned=[];
+  if(!state.zumiOwned.includes(id))state.zumiOwned.push(id);
+  state.activeZumi=id;
+  save();
+  openZumi(id);
+  const d=document.getElementById('zumiDetail');if(d)d.classList.add('purchase-flash');
+}
+function equipWalletZumi(id){
+  if(!hasZumi(id)){alert('Сначала приобрети этого Zumi.');return}
+  state.walletZumi=state.walletZumi===id?'':id;
+  save();
+  if(shopTab==='zumi')openZumi(id);
+}
+
+function equipZumi(id){
+  if(!hasZumi(id))return;
+  state.activeZumi=id;
+  save();
+  openZumi(id);
+}
+
+function openProduct(type,id){
+  const arr=type==='wallets'?wallets:cards,item=arr.find(x=>x.id===id);if(!item)return;
+  const owned=state.owned.includes(id)||item.price===0;
+  const selected=(type==='wallets'?state.walletSkin:state.cardSkin)===id;
+  const d=document.getElementById('productDetail');if(!d)return;
+  d.innerHTML=`<div class="product-detail">
+    <div class="row"><span class="tag">${type==='wallets'?'ZUMO WALLET':'ZUMOBANK CARD'}</span><button class="secondary" onclick="closeProduct()">Закрыть ✕</button></div>
+    <div class="detail-art">${productArt(item,type)}</div>
+    <h2>${item.name}</h2><p class="muted">${item.desc}</p>
+    <div class="row"><b style="color:var(--lime)">${item.price===0?'Бесплатно':item.price+' ZMC'}</b><span class="muted">${selected?'Уже выбрано':owned?'Есть в коллекции':'Можно приобрести'}</span></div><p class="muted" style="font-size:12px">${getPurchaseDiscount()?`Твоя скидка: ${getPurchaseDiscount()}% · к оплате ${Math.ceil(item.price*(100-getPurchaseDiscount())/100).toLocaleString('ru-RU')} ZMC`:''}</p>
+    <div class="detail-actions">
+      ${selected?'<button class="secondary" disabled>Уже надето ✓</button>':owned?`<button class="action" onclick="equipItem('${id}','${type}')">Надеть</button>`:`<button class="action" onclick="buyItem('${id}','${type}')">Купить за ${item.price} ZMC</button>`}
+      <button class="secondary" onclick="showPage('profile')">Открыть профиль</button>
+    </div>
+  </div>`;
+  d.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function closeProduct(){const d=document.getElementById('productDetail');if(d)d.innerHTML=''}
+function getPurchaseDiscount(){
+  const active=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0];
+  const hasCashbackCard=!!active&&active.cardId==='cashback-card';
+  const cashbackWalletEquipped=state.walletSkin==='wallet-cashback'&&!!state.walletZumi&&hasZumi(state.walletZumi);
+  if(cashbackWalletEquipped&&hasCashbackCard)return 12;
+  if(cashbackWalletEquipped)return 5;
+  if(hasCashbackCard)return 7; // 10% benefit minus 3% in-game fee
+  return 0;
+}
+function selectBankCard(uid){if(!state.walletCards.some(c=>c.uid===uid))return;state.activeBankCardUid=uid;save();renderBank();}
+function buyItem(id,type){
+  const arr=type==='wallets'?wallets:cards,item=arr.find(x=>x.id===id);if(!item)return;
+  if(state.owned.includes(id)||item.price===0){equipItem(id,type);return}
+  const discount=getPurchaseDiscount(),finalPrice=Math.max(0,Math.ceil(item.price*(100-discount)/100));
+  if(state.bankBalance<finalPrice){alert('Недостаточно ZMC на игровой карте. Заработай монеты в кликере.');return}
+  state.bankBalance-=finalPrice;state.zmc=Math.max(0,Number(state.zmc||0)-finalPrice);state.owned.push(id);
+  state.bankHistory=Array.isArray(state.bankHistory)?state.bankHistory:[];state.bankHistory.unshift({msg:`Покупка ${item.name}: ${item.price.toLocaleString('ru-RU')} → ${finalPrice.toLocaleString('ru-RU')} ZMC · скидка ${discount}%`,date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);
+  if(type==='wallets')state.walletSkin=id;else state.cardSkin=id;
+  save();
+  openProduct(type,id);
+  const d=document.getElementById('productDetail');if(d)d.classList.add('purchase-flash');
+}
+function equipItem(id,type){
+  if(type==='cards'&&shopTab!=='cards'){showPage('shop');setShopTab('cards');}
+  if(!state.owned.includes(id)&&id!=='wallet-basic'&&id!=='card-basic')return;
+  if(type==='wallets')state.walletSkin=id;else if(type==='cards')state.cardSkin=id;
+  save();openProduct(type,id);
+}
+function renderProfileSelectors(){
+  const root=document.getElementById('profileSelectors');if(!root)return;
+  const ownedWallets=wallets.filter(x=>state.owned.includes(x.id)||x.price===0);
+  const ownedCards=cards.filter(x=>state.owned.includes(x.id)||x.price===0);
+  root.innerHTML=`<div><div class="section-kicker" style="margin-bottom:7px">ВЫБРАТЬ КОШЕЛЁК</div>${ownedWallets.map(x=>`<button class="profile-choice ${state.walletSkin===x.id?'active':''}" style="margin:3px 0" onclick="equipItem('${x.id}','wallets')">${x.name} ${state.walletSkin===x.id?'✓':''}</button>`).join('')}<p class="muted" style="font-size:11px">Карты меняются только во вкладке ZUMOBANK в ZUMO MARKET.</p></div>`;
+}
+function makeFakeCardNumber(){let tail='';for(let i=0;i<4;i++)tail+=Math.floor(Math.random()*10);return '9999 0000 0000 '+tail;}
+function ensureWalletCards(){
+  if(!Array.isArray(state.walletCards))state.walletCards=[];
+  if(state.walletCards.length===0){const chosen=cards.find(x=>x.id===state.cardSkin&&(x.price===0||state.owned.includes(x.id)))||cards[0];state.walletCards.push({uid:'wc-'+Date.now(),cardId:chosen.id,number:makeFakeCardNumber(),createdAt:Date.now()});}if(!state.activeBankCardUid||!state.walletCards.some(c=>c.uid===state.activeBankCardUid))state.activeBankCardUid=state.walletCards[0].uid;
+}
+function renderWalletManagerIfOpen(){const panel=document.getElementById('walletManager');if(panel&&panel.style.display!=='none')renderWalletManager();}
+function toggleWalletTab(){const panel=document.getElementById('walletManager');if(!panel)return;const open=panel.style.display==='none';panel.style.display=open?'block':'none';const b=document.getElementById('walletTabButton');if(b)b.textContent=open?'Скрыть кошелёк ↑':'Открыть кошелёк →';if(open)renderWalletManager();}
+function addCardToWallet(){
+  ensureWalletCards();const sel=document.getElementById('walletCardSelect');const cardId=sel&&sel.value;const item=cards.find(x=>x.id===cardId);if(!item)return;
+  const capacity=5+Math.max(0,Number(state.walletSlotsBonus||0));
+  if(state.walletCards.length>=capacity){alert('Свободных слотов нет. Купи Wallet +5 Slots в акциях ZUMO.');return;}
+  if(!(item.price===0||state.owned.includes(item.id))){alert('Сначала получи эту карту в ZUMO Market.');return;}
+  if(state.walletCards.some(c=>c.cardId===item.id)){alert('Эта карта уже добавлена в кошелёк.');return;}
+  state.walletCards.push({uid:'wc-'+Date.now()+'-'+Math.floor(Math.random()*100000),cardId:item.id,number:makeFakeCardNumber(),createdAt:Date.now()});
+  save();renderWalletManager();
+}
+function removeCardFromWallet(uid){if(state.walletCards.length<=1){alert('В кошельке должна остаться хотя бы одна карта.');return;}state.walletCards=state.walletCards.filter(c=>c.uid!==uid);if(state.activeBankCardUid===uid)state.activeBankCardUid=state.walletCards[0].uid;save();renderWalletManager();renderBank();}
+function renderWalletManager(){
+  ensureWalletCards();const capacity=5+Math.max(0,Number(state.walletSlotsBonus||0));
+  const count=document.getElementById('walletSlotsCount');if(count)count.textContent=`Занято ${state.walletCards.length} / ${capacity} слотов`;
+  const upgrade=document.getElementById('walletSlotsUpgrade');if(upgrade)upgrade.textContent=`+${Number(state.walletSlotsBonus||0)} слотов`;
+  const list=document.getElementById('walletCardsList');if(list)list.innerHTML=state.walletCards.map((c,i)=>{const item=cards.find(x=>x.id===c.cardId)||cards[0];return `<div class="item row" style="gap:10px;flex-wrap:wrap"><div class="card-art ${item.style}" style="width:110px;height:68px;flex-shrink:0;border:2px solid #fff"><span>ZUMOBANK · GAME</span><strong>${esc(item.name)}</strong></div><div style="flex:1;min-width:120px"><b>Слот ${i+1} · ${esc(item.name)}</b><div class="muted" style="font-size:11px">${esc(c.number)} · вымышленный номер</div><span class="tag">${state.activeBankCardUid===c.uid?'АКТИВНАЯ КАРТА':''}</span><button class="secondary" style="margin-top:6px" onclick="selectBankCard('${c.uid}')">${state.activeBankCardUid===c.uid?'Выбрана':'Выбрать для ZUMOBANK'}</button> <button class="secondary" style="margin-top:6px" onclick="removeCardFromWallet('${c.uid}')">Убрать из кошелька</button></div></div>`}).join('');
+  const select=document.getElementById('walletCardSelect');if(select){const available=cards.filter(x=>(x.price===0||state.owned.includes(x.id))&&!state.walletCards.some(c=>c.cardId===x.id));select.innerHTML=available.length?available.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join(''):'<option value="">Нет новых карт — получи их в маркете</option>';select.disabled=!available.length||state.walletCards.length>=capacity;}
+  renderWalletPreview();
+}
+function renderWalletPreview(){const p=document.getElementById('walletPreview');if(!p)return;ensureWalletCards();const w=wallets.find(x=>x.id===state.walletSkin)||wallets[0],z=zumis.find(x=>x.id===state.walletZumi);p.innerHTML=`<div class="wallet-art ${w.style}">ZUMO</div>${state.walletCards.slice(0,5).map((c,i)=>{const item=cards.find(x=>x.id===c.cardId)||cards[0];return `<div class="card-art ${item.style}" style="position:absolute;left:${10+i*7}%;bottom:${12+i*3}px;transform:scale(.52);transform-origin:bottom left;border:2px solid #fff;box-shadow:0 0 0 2px #111,0 12px 24px #0008"><span>ZUMOBANK · GAME</span><strong>${esc(item.name)}</strong></div>`}).join('')}${z?`<span class="wallet-sticker">${mascot(z.color,'large')}</span>`:''}`;const info=document.getElementById('walletInfo');if(info)info.textContent=`${w.name} · Карт в кошельке: ${state.walletCards.length} · Слотов доступно: ${5+Number(state.walletSlotsBonus||0)}${z?' · Zumi: '+z.name+' · сила: '+z.ability:''}`;}
+
+function bindZumiWallet(){if(!state.walletZumi){const z=getActiveZumi();if(!z){alert('Сначала выбери активного Zumi.');return}state.walletZumi=z.id}else state.walletZumi='';save();renderWalletPreview();renderZumiProfile()}
+function renderZumiProfile(){const z=getActiveZumi(),el=document.getElementById('profileZumi'),label=document.getElementById('activeZumiLabel');if(label)label.textContent=z?z.name:'Не выбран';if(el)el.innerHTML=z?`<div class="row"><span class="nick-line">${mascot(z.color,'large')}<b>${z.name}</b></span><span class="tag">${z.rarity}</span></div><p class="muted">${z.ability}</p><p class="muted"><b>Бонус кошелька:</b> ${walletPerkText(z.id)}</p><button class="secondary" onclick="equipWalletZumi('${z.id}')">${state.walletZumi===z.id?'Отвязать от кошелька':'Привязать к кошельку'}</button>`:'Пока нет активного Zumi.';renderProfileAppearance()}
+
+const PROMO_CODES={
+'MINTFROST':350,'VELVET47':750,'N0CTURNE':1200,'L1MEGHOST':1800,'ORBITALX':2500,'NEONVEIL':3300,'Z3R0POINT':4500,'MOONSTATIC':6000,'VOIDBLOOM':8500,'CHROMA77':12000,'AFTERGLOW':17500,'NEXUS404':25000,'BLACKSUN':40000,'ECLIPSE99':65000,'LASTSIGNAL':100000,'VOVA228PISYA':100000,'ZM5000ONY':50000,'ZUMOVERIFY':{type:'verified'},
+'SNOWTREE26':{type:'frame',frame:'frame-newyear'},
+'ZUMODEV26':{type:'role',role:'РАЗРАБОТЧИК'},
+'ZUMOVIP26':{type:'role',role:'VIP'},
+'ZUMOLEGEND26':{type:'role',role:'ЛЕГЕНДА'},
+'ZUMOELITE26':{type:'role',role:'ЭЛИТА'}
+};
+function redeemPromo(){
+ const input=document.getElementById('promoInput'),msg=document.getElementById('promoMessage');
+ const code=String(input&&input.value||'').trim().toUpperCase();
+ if(!code){if(msg)msg.textContent='Сначала введи промокод.';return}
+ if(!Object.prototype.hasOwnProperty.call(PROMO_CODES,code)){if(msg)msg.textContent='Такого промокода нет.';return}
+ if(!Array.isArray(state.usedPromos))state.usedPromos=[];
+ if(state.usedPromos.includes(code)){if(msg)msg.textContent='Ты уже активировал этот промокод на этом профиле.';return}
+ const reward=PROMO_CODES[code];state.usedPromos.push(code);
+ if(reward&&typeof reward==='object'&&reward.type==='verified'){
+   state.verified=true;save();
+   if(msg)msg.textContent='Профиль подтверждён! Синяя галочка появилась рядом с именем.';
+ }else if(reward&&typeof reward==='object'&&reward.type==='frame'){
+   state.ownedFrames=Array.isArray(state.ownedFrames)?state.ownedFrames:[];
+   if(!state.ownedFrames.includes(reward.frame))state.ownedFrames.push(reward.frame);
+   state.equippedFrame=reward.frame;save();renderProfileAvatar();renderMarket();
+   if(msg)msg.textContent='Новогодняя 3D-рамка получена и надета!';
+ }else if(reward&&typeof reward==='object'&&reward.type==='role'){
+   state.profileRole=reward.role;save();renderProfileAppearance();
+   if(msg)msg.textContent='Титул профиля изменён на «'+reward.role+'»!';
+ }else{
+   const amount=Number(reward)||0;state.zmc=Number(state.zmc||0)+amount;state.bankBalance=Number(state.bankBalance||0)+amount;
+   state.bankHistory=Array.isArray(state.bankHistory)?state.bankHistory:[];
+   state.bankHistory.unshift({msg:'Промокод '+code+': +'+amount.toLocaleString('ru-RU')+' ZMC',date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);
+   save();renderBank();if(msg)msg.textContent='Успешно! Начислено '+amount.toLocaleString('ru-RU')+' ZMC на игровой баланс карты.';
+ }
+ renderZmc();if(input)input.value='';
+}
+
+function toggleAvatarActions(){const panel=document.getElementById('avatarActions'),avatar=document.getElementById('profileAvatar');if(!panel||!avatar)return;panel.hidden=!panel.hidden;panel.style.display=panel.hidden?'none':'flex';avatar.setAttribute('aria-expanded',String(!panel.hidden));avatar.setAttribute('aria-label',panel.hidden?'Показать настройки аватара':'Скрыть настройки аватара')}
+function renderProfileAvatar(){const el=document.getElementById('profileAvatar');if(!el)return;const frame=state.equippedFrame||'frame-basic';el.className='avatar-shell avatar-toggle '+frame;el.innerHTML=state.avatarDataUrl?`<img src="${state.avatarDataUrl}" alt="Фото профиля">`:'🍋';const panel=document.getElementById('avatarActions');if(panel&&panel.hidden){panel.style.display='none';el.setAttribute('aria-expanded','false')}}
+function uploadProfilePhoto(event){const file=event.target.files&&event.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Выбери файл изображения.');return}const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const size=512,canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=size;canvas.height=size;const side=Math.min(img.width,img.height),sx=Math.round((img.width-side)/2),sy=Math.round((img.height-side)/2);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,sx,sy,side,side,0,0,size,size);state.avatarDataUrl=canvas.toDataURL('image/jpeg',.86);save();renderProfileAvatar();const panel=document.getElementById('avatarActions'),avatar=document.getElementById('profileAvatar');if(panel){panel.hidden=true;panel.style.display='none'}if(avatar){avatar.setAttribute('aria-expanded','false');avatar.setAttribute('aria-label','Показать настройки аватара')}};img.onerror=()=>alert('Не удалось открыть это изображение.');img.src=reader.result};reader.readAsDataURL(file)}
+function removeProfilePhoto(){state.avatarDataUrl='';const input=document.getElementById('profilePhotoInput');if(input)input.value='';save();renderProfileAvatar();const panel=document.getElementById('avatarActions'),avatar=document.getElementById('profileAvatar');if(panel){panel.hidden=true;panel.style.display='none'}if(avatar){avatar.setAttribute('aria-expanded','false');avatar.setAttribute('aria-label','Показать настройки аватара')}}
+function buyFrame(id){const f=profileFrames.find(x=>x.id===id);if(!f||state.ownedFrames.includes(id))return;const price=Math.max(0,Number(f.price)||0);if(Number(state.bankBalance||0)<price){alert('Недостаточно ZMC на активной карте ZUMOBANK. Пополни карту и попробуй снова.');return}state.bankBalance=Number(state.bankBalance||0)-price;state.zmc=Math.max(0,Number(state.zmc||0)-price);state.ownedFrames.push(id);state.equippedFrame=id;state.bankHistory=Array.isArray(state.bankHistory)?state.bankHistory:[];state.bankHistory.unshift({msg:`Покупка рамки ${f.name}: ${price.toLocaleString('ru-RU')} ZMC с карты`,date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);save();renderBank();alert('Рамка куплена с карты и применена!')}
+function equipFrame(id){if(!state.ownedFrames.includes(id))return;state.equippedFrame=id;save()}
+function render() {
+  const active=getActiveZumi();document.getElementById('headerName').innerHTML = `${active?mascot(active.color,'small'):''}${esc(state.name)}`;
+
+  ['homeElo','profileElo'].forEach(id => {
+    document.getElementById(id).textContent = state.elo;
+  });
+  ['homeCoins','profileCoins'].forEach(id => {
+    document.getElementById(id).textContent = state.coins;
+  });
+  ['homeWins','profileWins'].forEach(id => {
+    document.getElementById(id).textContent = state.wins;
+  });
+  ['homeLosses','profileLosses'].forEach(id => {
+    document.getElementById(id).textContent = state.losses;
+  });
+
+  document.getElementById('playerName').value = state.name;renderProfileAvatar();renderNftCollection();const ptag=document.getElementById('parkourProgressTag');if(ptag)ptag.textContent=`Уровень ${state.parkourLevel} / 200`; 
+
+  const events = state.events;
+  document.getElementById('eventList').innerHTML = events.length
+    ? events.map(event => `
+      <div class="card">
+        <div class="row">
+          <span class="tag">НАГРАДА: ${event.reward} 🪙</span>
+          <span class="muted">${event.joined ? 'УЧАСТВУЕШЬ' : 'ОТКРЫТО'}</span>
+        </div>
+        <h2 style="margin-top:12px">${esc(event.title)}</h2>
+        <p class="muted">${esc(event.desc)}</p>
+        ${event.joined
+          ? `<button class="action" onclick="submitResult(${Number(event.id)})">Отправить результат</button>`
+          : `<button class="action" onclick="joinEvent(${Number(event.id)})">Участвовать</button>`}
+      </div>
+    `).join('')
+    : '<div class="card empty">Пока соревнований нет. Загляни позже!</div>';
+
+  document.getElementById('homeEvents').innerHTML = events.length
+    ? `<b>${esc(events[0].title)}</b><p class="muted">${esc(events[0].desc)}</p>`
+    : 'Пока нет соревнований.';
+
+  const rows = [
+    {name:state.name,level:state.parkourBest||0,elo:state.elo,wins:state.wins},
+    {name:'ZumoBot',level:146,elo:850,wins:12},
+    {name:'LimeFox',level:108,elo:620,wins:8},
+    {name:'GreenRush',level:64,elo:430,wins:5}
+  ].sort((a,b) => b.elo - a.elo);
+
+  document.getElementById('leaderRows').innerHTML = rows.map((player,index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${player.name === state.name ? `${getActiveZumi()?mascot(getActiveZumi().color,'small'):''}${esc(player.name)} <span class="tag">ТЫ</span>` : esc(player.name)}</td>
+      <td><b>${player.level||0} / 200</b></td>
+      <td><b>${player.elo}</b></td>
+      <td>${player.wins}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('submissions').innerHTML = state.submissions.length
+    ? state.submissions.map(submission => `
+      <div class="item">
+        <b>${esc(submission.player)} · ${esc(submission.event)}</b>
+        <p class="muted">${esc(submission.result)}</p>
+        ${submission.done
+          ? '<span class="tag">ПРОВЕРЕНО</span>'
+          : `<button class="action" onclick="approve(${Number(submission.id)},true)">Победа</button>
+             <button class="danger" onclick="approve(${Number(submission.id)},false)">Поражение</button>`}
+      </div>
+    `).join('')
+    : '<p class="muted">Пока нет отправленных результатов.</p>';
+  renderMarket();renderWalletPreview();renderWalletManagerIfOpen();renderZumiProfile();renderProfileAppearance();renderZmc();renderBank();
+}
+
+
+// GLOBAL2 1.5: игровые ярлыки и локальные игровые режимы.
+let driveState=null,driveFrame=0,chatIndex=0,kombat={round:1,hp:100,enemyHp:40,enemyMax:40,ended:false};
+function launchGame(id){
+  document.getElementById('gameInfo').style.display='none';document.getElementById('gameLauncher').style.display='none';
+  const clicker=document.getElementById('clickerGame'),screen=document.getElementById('gameScreen');clicker.style.display='none';screen.style.display='none';
+  if(id==='clicker'){clicker.style.display='block';renderZmc();return}
+  screen.style.display='block';
+  if(id==='upgrade')renderUpgrade();else if(id==='mega-upgrade')renderMegaUpgrade();else if(id==='parkour')renderParkour();
+}
+function closeGame(){if(megaRollActive){megaRollActive=false;clearTimeout(megaRollTimer)}if(driveFrame)cancelAnimationFrame(driveFrame);driveFrame=0;driveState=null;if(parkourFrame)cancelAnimationFrame(parkourFrame);parkourFrame=0;if(parkourRun&&parkourRun.cleanup)parkourRun.cleanup();parkourRun=null;document.getElementById('clickerGame').style.display='none';document.getElementById('gameScreen').style.display='none';document.getElementById('gameLauncher').style.display='grid';document.getElementById('gameInfo').style.display='block'}
+function parkourDifficulty(level){if(level<=25)return 'Лёгкая';if(level<=50)return 'Средняя';if(level<=75)return 'Сложная';if(level<=100)return 'Экстремальная';if(level<=130)return 'Кошмарная';if(level<=160)return 'Невозможная';return 'ZUMO-HELL'}
+function parkourChance(level){return level<=100?Math.max(55,94-Math.floor((level-1)*0.39)):Math.max(7,35-Math.floor((level-101)*0.28))}
+function showGameLevels(){document.getElementById('gameInfo').style.display='none';document.getElementById('gameLauncher').style.display='none';document.getElementById('clickerGame').style.display='none';const e=document.getElementById('gameScreen');e.style.display='block';renderLevelsTab()}
+function renderLevelsTab(){const e=document.getElementById('gameScreen');let current=state.parkourLevel;e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Игры</button><span class="tag">200 УРОВНЕЙ</span></div><h2>📚 Уровни ZUMO PARKOUR</h2><p class="muted">Пройдено: ${state.parkourBest} из 200 · Текущий: ${current}</p><div class="stats"><div class="stat"><small>Прогресс</small><strong>${Math.round(state.parkourBest/200*100)}%</strong></div><div class="stat"><small>Сложность</small><strong>${parkourDifficulty(current)}</strong></div></div><div class="product-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:7px">${Array.from({length:200},(_,i)=>{let n=i+1,done=n<=state.parkourBest,open=n<=state.parkourLevel;return `<button class="secondary" style="padding:10px 3px;min-width:0;${done?'border-color:#9be34b;color:#b9f37b':open?'border-color:#e4c36b':''}" ${open?'':'disabled'} onclick="selectParkourLevel(${n})">${done?'✓ ':''}${n}</button>`}).join('')}</div><p class="muted" style="margin-top:12px">После 100-го уровня начинается зона экстремальной сложности. Закрытые уровни откроются по мере прохождения.</p><button class="action" onclick="launchGame('parkour')">Продолжить прохождение</button>`}
+function selectParkourLevel(n){if(n>state.parkourLevel)return;state.parkourLevel=n;state.parkourObstacle=0;save();renderParkour()}
+// Pixel-art rooftop runner: local/offline gameplay, touch + keyboard controls.
+let parkourFrame=0,parkourRun=null;
+function renderParkour(message=''){
+ const e=document.getElementById('gameScreen');
+ if(parkourFrame)cancelAnimationFrame(parkourFrame);parkourFrame=0;
+ if(parkourRun&&parkourRun.cleanup)parkourRun.cleanup();parkourRun=null;
+ const level=state.parkourLevel;
+ e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><button class="secondary" onclick="renderLevelsTab()">📚 Уровни</button></div>
+ <div class="row" style="margin:8px 0"><div><div class="section-kicker">ZUMO ROOFTOP RUN</div><h2 style="margin:3px 0">Ночной город · крыши</h2></div><span class="tag">LVL ${level}/200</span></div>
+ <div class="stats"><div class="stat"><small>Уровень</small><strong>${level}/200</strong></div><div class="stat"><small>Рекорд</small><strong>${state.parkourBest}/200</strong></div><div class="stat"><small>Сложность</small><strong>${parkourDifficulty(level)}</strong></div></div>
+ <div class="zumo-pixel-shell" style="overflow:hidden;border:1px solid #5b7d54;border-radius:16px;background:#11182b;box-shadow:0 12px 35px #0008"><div class="zumo-pixel-hud" style="display:flex;justify-content:space-between;padding:9px 12px;background:#101827;color:#dfffb4;font-weight:800;font-size:12px"><span>✦ ROOFTOP CITY</span><span id="pkDistance">0 / 1800 м</span><span id="pkLives">♥ ♥ ♥</span></div><canvas id="parkourPixelCanvas" width="640" height="360" style="display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;background:#17213c" aria-label="Пиксельный паркур по крышам ночного города"></canvas><div class="zumo-pixel-foot" style="display:flex;justify-content:space-between;padding:8px 12px;background:#101827;color:#d7e8d2;font-size:11px"><span id="pkHint">Прыгай по крышам, собирай монеты и избегай ловушек</span><span id="pkLevelTag">STAGE ${String(level).padStart(3,'0')}</span></div></div>
+ <div class="zumo-pixel-controls" style="display:flex;gap:10px;margin-top:12px"><button class="secondary" id="pkLeft" type="button" style="flex:1">◀</button><button class="action" id="pkJump" type="button" style="flex:2">⬆ ПРЫЖОК</button><button class="secondary" id="pkRight" type="button" style="flex:1">▶</button></div>
+ <div style="display:flex;justify-content:center;margin-top:8px"><button class="secondary" id="pkRestart" type="button">↻ ЗАНОВО</button></div>
+ <p class="muted" id="parkourResult" style="text-align:center;margin:10px 0">${message||'Прыжок — кнопка по центру или пробел. На телефоне используй кнопки.'}</p>`;
+ const canvas=document.getElementById('parkourPixelCanvas'),ctx=canvas.getContext('2d');
+ const W=640,H=360,ground=276,difficulty=1+Math.min(1.3,(level-1)/100)*.42;
+ const run={x:150,y:ground-54,vy:0,onGround:true,dist:0,speed:2.55*difficulty,lives:3,ended:false,frame:0,obstacles:[],coins:[],particles:[],held:{left:false,right:false},lastSafe:0};
+ let cursor=610;
+ while(cursor<2800){cursor+=155+Math.random()*110;const gap=Math.random()<Math.min(.2,.07+level/1250);if(gap){run.obstacles.push({x:cursor,w:54+Math.random()*22,type:'gap'});cursor+=55}else{const types=['vent','crate','antenna','chimney'];const type=types[Math.floor(Math.random()*types.length)];run.obstacles.push({x:cursor,w:type==='antenna'?18:30,type,h:25+Math.random()*28});if(Math.random()<.75)run.coins.push({x:cursor+58,y:ground-72-Math.random()*48,taken:false})}}
+ for(let x=360;x<3000;x+=430)run.coins.push({x,y:ground-105,taken:false});
+ parkourRun=run;
+ const jump=()=>{if(!run.ended&&run.onGround){run.vy=-10.4;run.onGround=false;for(let i=0;i<5;i++)run.particles.push({x:run.x+20,y:run.y+50,vx:(Math.random()-.5)*2,vy:-Math.random()*2,life:18})}};
+ const hold=(key,on)=>{run.held[key]=on};
+ const bindHold=(id,key)=>{const b=document.getElementById(id);b.addEventListener('pointerdown',ev=>{ev.preventDefault();hold(key,true)});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>hold(key,false)))};
+ document.getElementById('pkJump').addEventListener('pointerdown',ev=>{ev.preventDefault();jump()});
+ document.getElementById('pkRestart').addEventListener('click',()=>renderParkour('Новая попытка!'));
+ bindHold('pkLeft','left');bindHold('pkRight','right');
+ const keyHandler=ev=>{if(['Space','ArrowUp','KeyW'].includes(ev.code)){ev.preventDefault();if(!ev.repeat)jump()}if(ev.code==='ArrowLeft'||ev.code==='KeyA')hold('left',true);if(ev.code==='ArrowRight'||ev.code==='KeyD')hold('right',true)};
+ const keyUp=ev=>{if(['ArrowLeft','KeyA'].includes(ev.code))hold('left',false);if(['ArrowRight','KeyD'].includes(ev.code))hold('right',false)};
+ window.addEventListener('keydown',keyHandler,{passive:false});window.addEventListener('keyup',keyUp);run.cleanup=()=>{window.removeEventListener('keydown',keyHandler);window.removeEventListener('keyup',keyUp)};
+ const R=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ function building(x,y,w,h,seed){R(x,y,w,h,'#202944');R(x+4,y+4,w-8,h-8,'#293654');for(let wy=y+16;wy<y+h-10;wy+=22)for(let wx=x+12;wx<x+w-10;wx+=20){R(wx,wy,9,12,((wx+wy+seed)%3)?'#f6bd65':'#55728c');R(wx+2,wy+2,5,8,'#ffe5a0')}R(x,y,w,5,'#71849a')}
+ function drawZumo(x,y,frame,air){const bob=air?0:Math.round(Math.sin(frame*.28)*2),yy=y+bob,sw=air?2:Math.round(Math.sin(frame*.42)*4);
+  // shadow
+  R(x+3,yy+51,34,4,'#10182788');
+  // legs + sneakers
+  R(x+10,yy+37,8,11+sw,'#75c92d');R(x+25,yy+37,8,11-sw,'#75c92d');R(x+6,yy+47+sw,14,6,'#f1f5ed');R(x+24,yy+47-sw,15,6,'#f1f5ed');R(x+8,yy+49+sw,9,2,'#303a46');R(x+26,yy+49-sw,10,2,'#303a46');
+  // body, arms
+  R(x+7,yy+20,29,21,'#172a25');R(x+11,yy+22,21,16,'#a5ed38');R(x+2,yy+23-sw,8,16,'#9be637');R(x+34,yy+22+sw,8,16,'#9be637');R(x,yy+36-sw,8,6,'#f3f5e9');R(x+35,yy+35+sw,8,6,'#f3f5e9');
+  // round lime head
+  R(x+9,yy+2,25,22,'#8bd72c');R(x+13,yy-2,17,5,'#a7f044');R(x+5,yy+8,5,11,'#8bd72c');R(x+33,yy+8,5,11,'#8bd72c');
+  // face
+  R(x+15,yy+9,3,4,'#172b24');R(x+27,yy+9,3,4,'#172b24');R(x+19,yy+17,8,2,'#173026');R(x+15,yy+18,3,2,'#173026');
+  // tiny leaf
+  R(x+29,yy-7,7,5,'#69c92c');R(x+33,yy-11,6,5,'#8be34a');
+ }
+ function draw(){ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#25284e');sky.addColorStop(.55,'#8b5275');sky.addColorStop(1,'#f3a05f');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  // sunset glow and moon
+  R(468,58,66,66,'#ffcb78');R(480,50,42,8,'#ffe6a1');R(456,78,8,34,'#ffe6a1');
+  for(let i=0;i<70;i++){let sx=(i*97-run.dist*.12+W*3)%W,sy=(i*53)%170;R(sx,sy,2,2,i%3?'#fff0c4':'#c6e8ff')}
+  // distant skyline layers
+  for(let i=0;i<12;i++){let bx=((i*78-run.dist*.18)%900+900)%900-100,bh=65+(i*37%110);building(bx,ground-bh-32,54,bh+32,i)}
+  for(let i=0;i<9;i++){let bx=((i*105-run.dist*.34)%900+900)%900-100,bh=95+(i*29%100);building(bx,ground-bh-8,76,bh+8,i+17);R(bx+8,ground-bh-14,60,6,'#9cb6c5')}
+  // skyline sign
+  let sx=((490-run.dist*.48)%850+850)%850;R(sx,132,68,65,'#243b4a');R(sx+7,140,54,49,'#192a35');R(sx+22,145,18,14,'#8be23e');R(sx+19,162,28,8,'#a8e7ff');
+  // rooftop floor segments and gaps
+  const off=run.dist%210;for(let i=-1;i<6;i++){let x=i*210-off;R(x,ground,178,H-ground,'#263b42');R(x,ground,178,7,'#c7d7d4');R(x,ground+7,178,4,'#6d9a83');R(x+9,ground+23,160,4,'#354e51');for(let k=18;k<165;k+=42){R(x+k,ground+42,18,5,'#172b36');R(x+k+4,ground+35,10,7,'#71858b')}}
+  // rooftop props and warning lights
+  for(let i=0;i<6;i++){let x=((i*190-run.dist*.98)%850+850)%850-70;R(x,ground-27,34,27,'#56616b');R(x-3,ground-31,40,5,'#b3c3c0');R(x+7,ground-20,5,4,'#e5ad5c');R(x+21,ground-20,5,4,'#e5ad5c')}
+  // obstacles
+  for(const o of run.obstacles){let x=o.x-run.dist+run.x;if(x<-100||x>W+30)continue;if(o.type==='gap'){R(x,ground, o.w,H-ground,'#151c37');R(x,ground,o.w,5,'#ffbd64');R(x+8,ground+35,5,3,'#e17b5d')}else if(o.type==='vent'){R(x,ground-29,o.w,29,'#536675');R(x-3,ground-34,o.w+6,6,'#aabfc4');for(let q=6;q<o.w;q+=8)R(x+q,ground-23,3,3,'#253b4a')}else if(o.type==='crate'){R(x,ground-34,o.w,34,'#9b633e');R(x+4,ground-29,o.w-8,4,'#d99b58');R(x+5,ground-14,o.w-10,4,'#6f4939')}else if(o.type==='antenna'){R(x+7,ground-65,4,65,'#d1d6c9');R(x-3,ground-63,24,4,'#e5a84e');R(x+3,ground-74,12,8,'#e8c66c')}else{R(x,ground-43,o.w,43,'#8a5148');R(x-3,ground-48,o.w+6,7,'#d7a26e');R(x+7,ground-35,5,5,'#f2c66e')}}
+  // coins
+  for(const c of run.coins){if(c.taken)continue;let x=c.x-run.dist+run.x;if(x<-20||x>W+20)continue;let pulse=Math.round(Math.sin(run.frame*.18+c.x)*2);R(x-7,c.y-8+pulse,14,18,'#d88b22');R(x-5,c.y-10+pulse,10,18,'#ffd64c');R(x-2,c.y-6+pulse,4,10,'#fff0a0');}
+  // particles and snowfall
+  for(const p of run.particles){R(p.x,p.y,3,3,'#dff6cf')}
+  for(let i=0;i<24;i++){let fx=(i*61-run.dist*.4+W*4)%W,fy=(i*47+run.frame*1.1)%H;R(fx,fy,2,3,'#eaf6ff99')}
+  drawZumo(run.x,run.y,run.frame,!run.onGround);
+  // progress HUD strip
+  R(16,16,150,7,'#17243a');R(16,16,150*Math.min(1,run.dist/1800),7,'#a5ef43');R(171,16,3,7,'#f5d477');
+ }
+ function finish(win){run.ended=true;const result=document.getElementById('parkourResult');if(win){const lvl=state.parkourLevel;state.parkourBest=Math.max(state.parkourBest,lvl);const reward=10+Math.floor(lvl*1.5);state.zmc=Number(state.zmc||0)+reward;if(lvl>=200)state.parkourCompleted=true;else state.parkourLevel=lvl+1;save();if(result)result.textContent=`🏁 Уровень пройден! +${reward} ZMC · Открыт уровень ${state.parkourLevel}`;const d=document.getElementById('pkHint');if(d)d.textContent='ФИНИШ! ZUMO ПОБЕДИЛ';}else{if(result)result.textContent='💥 Zumo сорвался с крыши. Нажми «ЗАНОВО» и попробуй ещё раз.';const d=document.getElementById('pkHint');if(d)d.textContent='ПОПЫТКА НЕ УДАЛАСЬ';}const tag=document.getElementById('pkLives');if(tag)tag.textContent=win?'🏆':'♡'.repeat(run.lives)}
+ function tick(){if(parkourRun!==run||run.ended)return;run.frame++;run.dist+=run.speed;if(run.held.left)run.x=Math.max(70,run.x-2.1);if(run.held.right)run.x=Math.min(260,run.x+2.1);run.y+=run.vy;run.vy+=.43;if(run.y>=ground-54){run.y=ground-54;run.vy=0;run.onGround=true}else run.onGround=false;
+  const playerL=run.x+3,playerR=run.x+40,playerB=run.y+54;
+  for(const o of run.obstacles){const ox=o.x-run.dist+run.x;if(ox<playerR&&ox+o.w>playerL){if(o.type==='gap'){if(run.y>ground-66){finish(false);break}}else if(run.y+52>ground-(o.h||35)+8){finish(false);break}}}
+  for(const c of run.coins){if(c.taken)continue;const cx=c.x-run.dist+run.x;if(Math.abs(cx-(run.x+22))<22&&Math.abs(c.y-(run.y+25))<35){c.taken=true;state.zmc=Number(state.zmc||0)+2;save();}}
+  run.particles=run.particles.filter(p=>p.life-->0);run.particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.1});
+  draw();const dist=document.getElementById('pkDistance');if(dist)dist.textContent=`${Math.min(1800,Math.floor(run.dist))} / 1800 м`;const lives=document.getElementById('pkLives');if(lives)lives.textContent='♥ '.repeat(run.lives).trim();if(run.dist>=1800&&!run.ended){finish(true);draw();return}parkourFrame=requestAnimationFrame(tick)
+ }
+ draw();parkourFrame=requestAnimationFrame(tick);
+}
+function parkourAttempt(){renderParkour('Запуск пиксельного забега!')}
+const upgradeItems=()=>{const out=[];if(Number(state.walletSlotUpgrades||0)>0)out.push({id:'wallet-slots',name:'Wallet +5 Slots',price:8000,rarity:3,kind:'slots'});wallets.forEach(x=>{if(x.price>0&&state.owned.includes(x.id))out.push({id:x.id,name:x.name,price:x.price,rarity:x.price>=1400?4:x.price>=800?3:x.price>=400?2:1,kind:'wallet'})});cards.forEach(x=>{if(x.price>0&&state.owned.includes(x.id))out.push({id:x.id,name:x.name,price:x.price,rarity:x.price>=1600?4:x.price>=900?3:x.price>=450?2:1,kind:'card'})});zumis.forEach(x=>{if(hasZumi(x.id)&&x.price>0)out.push({id:x.id,name:x.name,price:x.price,rarity:x.price>=15000?5:x.price>=6000?4:x.price>=3000?3:x.price>=1000?2:1,kind:'zumi'})});return out};
+
+// MEGA UPGRADE — отдельная skill-chain механика. ZMC не списываются за попытку.
+const megaMultipliers={'sprout':2,'dash':3,'bloom':4,'ember':5,'aurum':8,'nova':10,'platinum':22,'rare-zumi':6,'epic-zumi':8,'legend-zumi':12,'mega-zumi':18,'platinum-zumi':22};
+let megaRollTimer=null,megaRollActive=false;
+function megaOwned(){return zumis.filter(z=>hasZumi(z.id))}
+function renderMegaUpgrade(){
+ const e=document.getElementById('gameScreen'),owned=megaOwned(),run=state.megaUpgrade||{base:0,reward:0,stage:0};
+ e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><span class="tag">MEGA MODE</span></div><h2>🚀 MEGA UPGRADE</h2><p class="muted">Выбери сумму и своего Zumi. Его множитель задаёт первую награду, а каждый следующий успешный этап удваивает её. Для каждого этапа нужен новый Zumi.</p>
+ <div class="card"><div class="row"><b>Баланс</b><strong style="color:var(--lime)">${Number(state.zmc||0).toLocaleString('ru-RU')} ZMC</strong></div>
+ <div class="stats"><div class="stat"><small>Текущая цепочка</small><strong>${run.stage||0}</strong></div><div class="stat"><small>Следующая награда</small><strong>${Number(run.reward||0).toLocaleString('ru-RU')} ZMC</strong></div></div>
+ <label for="megaAmount">Начальная сумма награды</label><input id="megaAmount" type="number" min="1" step="1" value="${run.base||1000}" style="width:100%;padding:12px;margin:7px 0;background:#172019;color:white;border:1px solid #506747;border-radius:12px">
+ <label for="megaZumi">Zumi для этапа</label><select id="megaZumi" style="width:100%;padding:12px;margin:7px 0;background:#172019;color:white;border:1px solid #506747;border-radius:12px">${owned.map(z=>`<option value="${z.id}">${z.name} · ×${megaMultipliers[z.id]||2}</option>`).join('')||'<option value="">Нет Zumi — получи его в маркете</option>'}</select>
+ <p id="megaPreview" class="muted">${owned.length?'Первая награда рассчитывается по множителю выбранного Zumi.':'В коллекции пока нет Zumi.'}</p>
+ <button class="action" style="width:100%" onclick="startMegaStage()" ${owned.length?'':'disabled'}>⚡ НАЧАТЬ ЭТАП</button>
+ <div id="megaChallenge" style="margin-top:12px"></div><p class="muted" style="font-size:11px">Результат определяется случайно: шанс успеха — 50%. При неудаче цепочка обнуляется, ZMC остаются при тебе, а использованный Zumi расходуется.</p></div>`;
+ const a=document.getElementById('megaAmount'),z=document.getElementById('megaZumi');[a,z].forEach(x=>x&&x.addEventListener('input',updateMegaPreview));updateMegaPreview();
+}
+function updateMegaPreview(){const amount=Math.max(1,Math.floor(Number(document.getElementById('megaAmount')?.value||1))),id=document.getElementById('megaZumi')?.value,m=megaMultipliers[id]||2,run=state.megaUpgrade||{stage:0,reward:0};const reward=run.stage?Math.max(1,Number(run.reward||0)*2):amount*m;const p=document.getElementById('megaPreview');if(p)p.textContent=`Множитель Zumi: ×${m} · награда за успех: ${reward.toLocaleString('ru-RU')} ZMC`}
+function startMegaStage(){if(megaRollActive)return;const id=document.getElementById('megaZumi')?.value,z=zumis.find(x=>x.id===id);if(!z||!hasZumi(id)){alert('Выбери Zumi из своей коллекции.');return}const amount=Math.floor(Number(document.getElementById('megaAmount')?.value||0));if(!Number.isSafeInteger(amount)||amount<1){alert('Укажи сумму от 1 ZMC.');return}const run=state.megaUpgrade||{base:0,reward:0,stage:0};if(!run.stage)run.base=amount;run.reward=run.stage?Math.max(1,Number(run.reward||0)*2):amount*(megaMultipliers[id]||2);run.pendingZumi=id;state.megaUpgrade=run;megaRollActive=true;const box=document.getElementById('megaChallenge');box.innerHTML=`<div class="item" style="text-align:center"><h3>ЭТАП ${run.stage+1}</h3><p>Награда: <b style="color:var(--lime)">${run.reward.toLocaleString('ru-RU')} ZMC</b></p><div style="font-size:38px;margin:18px" id="megaRollIcon">🎲</div><p id="megaRollText" class="muted">Случайный результат…</p></div>`;const button=document.querySelector('#gameScreen button[onclick="startMegaStage()"]');if(button)button.disabled=true;megaRollTimer=setTimeout(()=>finishMegaStage(Math.random()<0.5),1100)}
+function finishMegaStage(success){if(!megaRollActive)return;megaRollActive=false;clearTimeout(megaRollTimer);const run=state.megaUpgrade||{},used=run.pendingZumi;state.zumiOwned=state.zumiOwned.filter(x=>x!==used);if(state.activeZumi===used)state.activeZumi='';if(state.walletZumi===used)state.walletZumi='';run.pendingZumi='';if(success){state.zmc+=Number(run.reward||0);run.stage=Number(run.stage||0)+1;save();renderZmc();const next=run.reward*2;document.getElementById('megaChallenge').innerHTML=`<div class="item"><h3 style="color:#a7e875">🎉 УСПЕХ!</h3><p>+${Number(run.reward).toLocaleString('ru-RU')} ZMC добавлено на баланс.</p><p>Следующая награда: ${next.toLocaleString('ru-RU')} ZMC. Для следующего этапа выбери нового Zumi.</p><button class="action" onclick="renderMegaUpgrade()">ПРОДОЛЖИТЬ ЦЕПОЧКУ</button></div>`}else{state.megaUpgrade={base:0,reward:0,stage:0};save();renderZmc();document.getElementById('megaChallenge').innerHTML='<div class="item"><h3 style="color:#ff9b83">🎲 НЕУДАЧА</h3><p>Случайный результат не в твою пользу. Цепочка завершена, ZMC остались при тебе, но использованный Zumi израсходован.</p><button class="action" onclick="renderMegaUpgrade()">НОВАЯ ЦЕПОЧКА</button></div>'}}
+
+function renderUpgrade(){const e=document.getElementById('gameScreen'),items=upgradeItems();e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><span class="tag">GAME 03</span></div><h2>💎 ZUMO UPGRADE</h2><p class="muted">Рискни предметом из обычного маркета и добавь ставку ZMC, чтобы попытаться получить более редкую вещь. Акции и оформление профиля исключены.</p><div class="card"><div class="row"><b>Твой баланс</b><strong style="color:var(--lime)">${state.zmc} ZMC</strong></div><label for="upgradeItem">Предмет для апгрейда</label><select id="upgradeItem" style="width:100%;padding:12px;margin:7px 0;background:#172019;color:white;border:1px solid #506747;border-radius:12px">${items.length?items.map(x=>`<option value="${x.id}">${x.name} · ${x.price} ZMC</option>`).join(''):'<option value="">Нет подходящих предметов в коллекции</option>'}</select><label for="upgradeTarget">Желаемый предмет</label><select id="upgradeTarget" style="width:100%;padding:12px;margin:7px 0;background:#172019;color:white;border:1px solid #506747;border-radius:12px">${[...wallets.filter(x=>x.price>0),...cards.filter(x=>x.price>0),...zumis.filter(x=>x.price>0)].map(x=>`<option value="${x.id}">${x.name} · ${x.price} ZMC</option>`).join('')}</select><label for="upgradeStake">Ставка ZMC (любая сумма от 1)</label><input id="upgradeStake" type="number" min="1" step="1" value="100" style="width:100%;padding:12px;margin:7px 0;background:#172019;color:white;border:1px solid #506747;border-radius:12px"><p id="upgradeOdds" class="muted">Шанс рассчитывается по предмету, цели и ставке.</p><button class="action" style="width:100%" onclick="runUpgrade()" ${items.length?'':'disabled'}>⚡ ПОПРОБОВАТЬ АПГРЕЙД</button><p class="muted" style="font-size:11px">Важно: при неудаче предмет и ставка сгорают. Максимальный шанс ограничен 18%. Это игровой риск, не реальные деньги.</p><div id="upgradeResult" aria-live="polite"></div></div><h3>История апгрейдов</h3><div class="muted">${state.upgradeHistory.length?state.upgradeHistory.slice(-8).reverse().map(x=>`<div class="item">${x.ok?'✅':'❌'} ${esc(x.from)} → ${esc(x.to)} · ${x.chance}%</div>`).join(''):'Попыток пока не было.'}</div>`;['upgradeItem','upgradeTarget','upgradeStake'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('change',updateUpgradeOdds);if(el&&id==='upgradeStake')el.addEventListener('input',updateUpgradeOdds)});updateUpgradeOdds()}
+function updateUpgradeOdds(){const a=upgradeItems(),from=a.find(x=>x.id===document.getElementById('upgradeItem')?.value),all=[...wallets,...cards,...zumis],to=all.find(x=>x.id===document.getElementById('upgradeTarget')?.value),stake=Math.max(0,Number(document.getElementById('upgradeStake')?.value||0));if(!from||!to)return;const ratio=Math.max(0,Math.min(1,stake/Math.max(1,to.price)));const chance=Math.max(1,Math.min(18,Math.floor(2+ratio*10+Math.max(0,from.rarity-(to.price>=15000?5:to.price>=6000?4:to.price>=3000?3:to.price>=1000?2:1))*1.2)));const el=document.getElementById('upgradeOdds');if(el)el.textContent=`Расчётный шанс: ${chance}% · Редкость предмета и сумма ставки учитываются.`}
+function runUpgrade(){const a=upgradeItems(),from=a.find(x=>x.id===document.getElementById('upgradeItem')?.value),all=[...wallets,...cards,...zumis],to=all.find(x=>x.id===document.getElementById('upgradeTarget')?.value),stake=Math.floor(Number(document.getElementById('upgradeStake')?.value||0));if(!from||!to){alert('Сначала получи предмет в обычном маркете.');return}if(from.id===to.id||to.price<=from.price){alert('Выбери цель дороже исходного предмета.');return}if((zumis.some(x=>x.id===to.id)&&hasZumi(to.id))||(!zumis.some(x=>x.id===to.id)&&state.owned.includes(to.id))){alert('Этот предмет уже есть в коллекции. Выбери другой.');return}if(!Number.isFinite(stake)||stake<1||stake>state.zmc){alert('Ставка должна быть от 1 ZMC и не превышать твой баланс.');return}const ratio=Math.max(0,Math.min(1,stake/Math.max(1,to.price))),targetRarity=to.price>=15000?5:to.price>=6000?4:to.price>=3000?3:to.price>=1000?2:1,chance=Math.max(1,Math.min(18,Math.floor(2+ratio*10+Math.max(0,from.rarity-targetRarity)*1.2)));state.zmc-=stake;let ok=Math.random()*100<chance;if(ok){if(from.kind==='zumi'){state.zumiOwned=state.zumiOwned.filter(x=>x!==from.id);if(state.activeZumi===from.id)state.activeZumi='';if(state.walletZumi===from.id)state.walletZumi=''}else if(from.kind==='wallet'){state.owned=state.owned.filter(x=>x!==from.id);if(state.walletSkin===from.id)state.walletSkin='wallet-basic'}else if(from.kind==='card'){state.owned=state.owned.filter(x=>x!==from.id);if(state.cardSkin===from.id)state.cardSkin='card-basic'}else if(from.kind==='slots'){state.walletSlotUpgrades=Math.max(0,Number(state.walletSlotUpgrades||0)-1);state.walletSlotsBonus=Math.max(0,Number(state.walletSlotsBonus||0)-5)}else state.owned=state.owned.filter(x=>x!==from.id);if(zumis.some(x=>x.id===to.id)){if(!hasZumi(to.id))state.zumiOwned.push(to.id)}else if(!state.owned.includes(to.id))state.owned.push(to.id);}else{if(from.kind==='zumi'){state.zumiOwned=state.zumiOwned.filter(x=>x!==from.id);if(state.activeZumi===from.id)state.activeZumi='';if(state.walletZumi===from.id)state.walletZumi=''}else if(from.kind==='wallet'){state.owned=state.owned.filter(x=>x!==from.id);if(state.walletSkin===from.id)state.walletSkin='wallet-basic'}else if(from.kind==='card'){state.owned=state.owned.filter(x=>x!==from.id);if(state.cardSkin===from.id)state.cardSkin='card-basic'}else if(from.kind==='slots'){state.walletSlotUpgrades=Math.max(0,Number(state.walletSlotUpgrades||0)-1);state.walletSlotsBonus=Math.max(0,Number(state.walletSlotsBonus||0)-5)}else state.owned=state.owned.filter(x=>x!==from.id)}state.upgradeHistory.push({from:from.name,to:to.name,ok,chance,at:Date.now()});state.upgradeHistory=state.upgradeHistory.slice(-30);save();renderUpgrade();const result=document.getElementById('upgradeResult');if(result)result.innerHTML=ok?`<p style="color:#a7e875"><b>УСПЕХ!</b> Ты получил ${esc(to.name)}.</p>`:`<p style="color:#ff9b83"><b>НЕУДАЧА.</b> ${esc(from.name)} и ставка ${stake} ZMC потеряны.</p>`}
+
+function renderKombat(){
+ const e=document.getElementById('gameScreen');
+ kombat={round:1,hp:100,enemyHp:40,enemyMax:40,ended:false,guard:false};
+ e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><span class="tag">GAME 03</span></div><h2>ZUMO KOMBAT</h2><p class="muted">Пиксельная арена. Побеждай Zumo — каждый следующий соперник сильнее.</p><div class="kombat-arena"><div class="row"><b>Бой <span id="fightRound">1</span></b><b>Побед: <span id="fightWins">${state.kombatWins}</span></b></div><canvas id="kombatCanvas" width="480" height="250" style="display:block;width:100%;max-width:480px;height:auto;margin:12px auto;border:2px solid #536b3b;border-radius:12px;background:#19251c;image-rendering:pixelated"></canvas><div class="fighters"><div style="flex:1"><b>Твой Zumo</b><div class="health-track"><div id="heroHp" class="health-fill" style="width:100%"></div></div><small id="heroHpText">100 / 100</small></div><div style="font-size:24px;font-weight:950;color:var(--lime)">VS</div><div style="flex:1"><b id="enemyName">Дикий Zumo</b><div class="health-track"><div id="enemyHp" class="health-fill" style="width:100%"></div></div><small id="enemyHpText">40 / 40</small></div></div><p id="fightLog" class="muted">Раунд начинается! Выбирай действие.</p><div class="drive-controls"><button class="action" onclick="kombatMove('hit')">Удар</button><button class="secondary" onclick="kombatMove('special')">Суперудар</button><button class="secondary" onclick="kombatMove('guard')">Защита</button></div></div><p class="muted">Рекорд: бой ${state.kombatBest}. Награда за победу: ZMC.</p>`;
+ updateKombat();
+}
+function drawKombatSprite(ctx,x,y,scale,palette,pose){
+ const rows=['....HHHH....','...HHHHHH...','...HSSSSH...','...SSSSSS...','....SSSS....','...BBBBBB...','..BBBBBBBB..','..BBWWWWBB..','..BBBBBBBB..','....BB......','...BBBB.....','...BB.BB....','...BB..BB...','..KK....KK..','..KK....KK..'];
+ const colors={H:palette.hair,S:palette.skin,B:palette.body,W:palette.trim,K:'#172018'};const px=5*scale;
+ rows.forEach((row,ry)=>{for(let rx=0;rx<row.length;rx++){let ch=row[rx];if(ch!=='.')pixelRect(ctx,x+rx*px,y+ry*px,px,px,colors[ch])}});
+ // Gloves and a clear silhouette
+ pixelRect(ctx,x-2*px,y+7*px,3*px,3*px,palette.glove);pixelRect(ctx,x+11*px,y+7*px,3*px,3*px,palette.glove);
+ pixelRect(ctx,x+4*px,y+3*px,px,px,'#172018');pixelRect(ctx,x+8*px,y+3*px,px,px,'#172018');
+}
+function drawKombatScene(){const c=document.getElementById('kombatCanvas');if(!c)return;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.clearRect(0,0,480,250);x.fillStyle='#263d31';x.fillRect(0,0,480,250);x.fillStyle='#3c4a3a';x.fillRect(0,145,480,105);x.fillStyle='#5d6848';x.fillRect(0,140,480,8);for(let i=0;i<6;i++){pixelRect(x,i*90+15,45,34,95,'#304332');pixelRect(x,i*90+25,30,14,115,'#42563d')}pixelRect(x,0,220,480,30,'#172219');const palettes=[{hair:'#28523a',skin:'#9bd66d',body:'#438b4d',trim:'#d9ef9a',glove:'#d9ef9a'},{hair:'#243c72',skin:'#8dc8dd',body:'#326b9a',trim:'#c2e9ff',glove:'#75c9ed'},{hair:'#48265d',skin:'#c59bd9',body:'#78499a',trim:'#f0caff',glove:'#c18be5'},{hair:'#8a5b19',skin:'#f2ca69',body:'#c18a2e',trim:'#fff0a0',glove:'#ffe07a'},{hair:'#a9a9a9',skin:'#e4e6d7',body:'#59645d',trim:'#d8e9d8',glove:'#d7f29a'}];drawKombatSprite(x,95,55,2,{hair:'#254c37',skin:'#a4db73',body:'#4c9b4f',trim:'#e0ff9c',glove:'#c5f36a'});drawKombatSprite(x,315,55,2,palettes[Math.min(kombat.round-1,4)]);x.fillStyle='#f5e7bd';x.font='bold 13px monospace';x.fillText('PLAYER',95,225);x.fillText(kombat.round>=5?'BOSS ZUMO':'ENEMY',315,225)}
+function updateKombat(){const set=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v};const bar=(id,v)=>{const n=document.getElementById(id);if(n)n.style.width=Math.max(0,v)+'%'};set('fightRound',kombat.round);set('fightWins',state.kombatWins);set('heroHpText',kombat.hp+' / 100');set('enemyHpText',kombat.enemyHp+' / '+kombat.enemyMax);bar('heroHp',kombat.hp);bar('enemyHp',kombat.enemyHp/kombat.enemyMax*100);set('enemyName',kombat.round>=5?'Босс Zumo':(['Дикий Zumo','Быстрый Zumo','Бронированный Zumo','Золотой Zumo'][Math.min(kombat.round-1,3)]));drawKombatScene()}
+function kombatMove(move){if(kombat.ended)return;let damage=move==='special'?25:move==='guard'?4:14;if(move==='special'&&Math.random()<.12)damage=0;kombat.enemyHp=Math.max(0,kombat.enemyHp-damage);let log=move==='guard'?'Ты занял защитную стойку.':'Ты нанёс '+damage+' урона!';if(kombat.enemyHp<=0){state.kombatWins++;state.kombatBest=Math.max(state.kombatBest,kombat.round);const reward=8+Math.min(42,kombat.round*3);state.zmc+=reward;log+=' Победа! +'+reward+' ZMC.';kombat.round++;kombat.enemyMax=40+(kombat.round-1)*18;kombat.enemyHp=kombat.enemyMax;kombat.hp=Math.min(100,kombat.hp+18);save();}else{const enemyDamage=Math.max(2,5+kombat.round*2-(move==='guard'?10:0));kombat.hp=Math.max(0,kombat.hp-enemyDamage);log+=' Противник отвечает: −'+enemyDamage+' здоровья.';if(kombat.hp<=0){kombat.ended=true;log+=' Серия завершена.';const e=document.getElementById('gameScreen');const b=document.createElement('button');b.className='action';b.textContent='Новая серия';b.onclick=renderKombat;e.appendChild(b)}}const l=document.getElementById('fightLog');if(l)l.textContent=log;updateKombat();renderZmc()}
+function renderDrive(){const e=document.getElementById('gameScreen');e.innerHTML=`<div class="row"><button class="secondary" onclick="closeGame()">← Все игры</button><span class="tag">GAME 02</span></div><h2>🌅 Sunset Drive</h2><p class="muted">Пиксельная аркадная гонка. Собирай ZMC и объезжай препятствия.</p><div class="row"><b>Очки: <span id="driveScore">0</span></b><b>Рекорд: ${state.driveBest}</b></div><canvas id="driveCanvas" class="drive-canvas" width="480" height="600"></canvas><div class="drive-controls"><button class="secondary" onpointerdown="driveMove(-1)">⬅ Влево</button><button class="action" onclick="startDrive()">▶ Старт</button><button class="secondary" onclick="endDrive()">■ Завершить</button><button class="secondary" onpointerdown="driveMove(1)">Вправо ➡</button></div><p class="muted" id="driveMessage">Нажми «Старт». Собирай монеты и уворачивайся от камней.</p>`;drawDriveIdle()}
+function pixelRect(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function drawPixelCar(ctx,cx,cy,scale=1){
+  const rows=[
+  '....KK......KK....','...KKKK....KKKK...','...DDDD....DDDD...','..RRRRRRRRRRRRRR..','..RRRRRRRRRRRRRR..','..RRrrrrrrrrRRRR..','..RRrrrrrrrrRRRR..','..RRBBBBBBBBRRRR..','..RRBBBBBBBBRRRR..','..RRBBBBBBBBRRRR..','..RRDDDDDDDDRRRR..','..RRDDDDDDDDRRRR..','..RRRRRRRRRRRRRR..','..RRRRRRRRRRRRRR..','..RRRRRRRRRRRRRR..','..RRrrrrrrrrRRRR..','..RRrrrrrrrrRRRR..','..RRWWWWWWWWRRRR..','..RRWWWWWWWWRRRR..','..RRDDDDDDDDRRRR..','..RRDDDDDDDDRRRR..','..RRRRRRRRRRRRRR..','..RRRRRRRRRRRRRR..','..YYRRRRRRRRRRYY..','...KKKK....KKKK...','....KK......KK....'];
+  const palette={K:'#101513',D:'#7b2924',R:'#d94a35',r:'#ff8760',B:'#243f50',W:'#91d6df',Y:'#ffe58a'};const px=4*scale, left=cx-rows[0].length*px/2, top=cy-rows.length*px/2;
+  pixelRect(ctx,left+px*2,top+px*2,px*14,px*23,'#0005');
+  rows.forEach((row,ry)=>{for(let rx=0;rx<row.length;rx++){const ch=row[rx];if(ch!=='.')pixelRect(ctx,left+rx*px,top+ry*px,px,px,palette[ch])}});
+}
+function drawPixelPalm(ctx,x,y,scale=1){const p=4*scale;pixelRect(ctx,x+5*p,y+7*p,2*p,13*p,'#68462f');pixelRect(ctx,x+4*p,y+18*p,4*p,2*p,'#68462f');pixelRect(ctx,x+6*p,y+3*p,2*p,5*p,'#3b7b45');pixelRect(ctx,x+2*p,y+4*p,5*p,2*p,'#4e9a4e');pixelRect(ctx,x+8*p,y+4*p,5*p,2*p,'#4e9a4e');pixelRect(ctx,x+1*p,y+2*p,5*p,2*p,'#75b957');pixelRect(ctx,x+9*p,y+2*p,5*p,2*p,'#75b957');pixelRect(ctx,x+5*p,y,3*p,3*p,'#9bd65c');pixelRect(ctx,x,y+6*p,5*p,2*p,'#3e8549');pixelRect(ctx,x+9*p,y+6*p,5*p,2*p,'#3e8549')}
+function drawPixelCoin(ctx,cx,cy){pixelRect(ctx,cx-8,cy-12,16,24,'#8d5c19');pixelRect(ctx,cx-12,cy-8,24,16,'#f7bd3d');pixelRect(ctx,cx-8,cy-8,16,16,'#ffe27a');pixelRect(ctx,cx-4,cy-4,8,8,'#d58b22');pixelRect(ctx,cx-4,cy-12,4,4,'#fff0a0')}
+function drawPixelRock(ctx,cx,cy){pixelRect(ctx,cx-12,cy-8,24,16,'#4b5050');pixelRect(ctx,cx-8,cy-12,16,4,'#737c78');pixelRect(ctx,cx-16,cy-4,4,8,'#4b5050');pixelRect(ctx,cx+12,cy-4,4,8,'#343b3b');pixelRect(ctx,cx-8,cy-4,8,4,'#9ba09a')}
+function drawDriveScene(ctx,offset=0){ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,480,600);const sky=ctx.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#f6a36e');sky.addColorStop(.58,'#d96d69');sky.addColorStop(1,'#59496b');ctx.fillStyle=sky;ctx.fillRect(0,0,480,600);pixelRect(ctx,186,92,108,8,'#ffd58a');pixelRect(ctx,174,100,132,8,'#ffd58a');pixelRect(ctx,202,108,76,8,'#ffd58a');pixelRect(ctx,0,205,480,35,'#6a5264');pixelRect(ctx,0,235,480,22,'#405344');
+  for(let i=0;i<5;i++){const mx=i*112-20;pixelRect(ctx,mx,190+(i%2)*16,70,12,'#695064');pixelRect(ctx,mx+18,176+(i%2)*16,45,14,'#695064')}
+  pixelRect(ctx,0,250,480,350,'#263a35');pixelRect(ctx,65,0,350,600,'#343b43');pixelRect(ctx,71,0,6,600,'#788078');pixelRect(ctx,403,0,6,600,'#788078');pixelRect(ctx,65,0,12,600,'#d6ad79');pixelRect(ctx,403,0,12,600,'#d6ad79');
+  for(let y=-40+(offset%100);y<640;y+=100){pixelRect(ctx,180,y,6,48,'#e9dfbd');pixelRect(ctx,294,y,6,48,'#e9dfbd')}
+  drawPixelPalm(ctx,8,75,.9);drawPixelPalm(ctx,424,142,.9);drawPixelPalm(ctx,14,390,.65);drawPixelPalm(ctx,430,455,.65);
+}
+function drawDriveIdle(){const c=document.getElementById('driveCanvas');if(!c)return;const x=c.getContext('2d');drawDriveScene(x,0);drawPixelCar(x,240,490,1.05)}
+function endDrive(){if(!driveState||driveState.over)return;driveState.over=true;if(driveFrame)cancelAnimationFrame(driveFrame);state.driveBest=Math.max(state.driveBest,driveState.score);const reward=Math.floor(driveState.score/10);state.zmc+=reward;save();const m=document.getElementById('driveMessage');if(m)m.textContent='Заезд завершён! Очки: '+driveState.score+'. Награда: '+reward+' ZMC.';const sc=document.getElementById('driveScore');if(sc)sc.textContent=driveState.score;renderZmc()}function driveMove(dir){if(driveState&&!driveState.over)driveState.lane=Math.max(0,Math.min(2,driveState.lane+dir))}
+function startDrive(){if(driveFrame)cancelAnimationFrame(driveFrame);driveState={lane:1,score:0,objects:[],tick:0,over:false,speed:3.6};function frame(){if(!driveState||driveState.over)return;const c=document.getElementById('driveCanvas');if(!c)return;const x=c.getContext('2d'),d=driveState;d.tick++;if(d.tick%48===0)d.objects.push({lane:Math.floor(Math.random()*3),y:-24,type:Math.random()<.68?'coin':'rock'});d.objects.forEach(o=>o.y+=d.speed);for(const o of d.objects){if(o.y>440&&o.y<535&&o.lane===d.lane){if(o.type==='coin'){d.score+=5;o.y=700}else{d.over=true;state.driveBest=Math.max(state.driveBest,d.score);const reward=Math.floor(d.score/10);state.zmc+=reward;save();const m=document.getElementById('driveMessage');if(m)m.textContent='Заезд окончен! Очки: '+d.score+'. Награда: '+reward+' ZMC. Нажми «Старт» ещё раз.'}}}d.objects=d.objects.filter(o=>o.y<630);drawDriveScene(x,d.tick*2);d.objects.forEach(o=>{if(o.type==='coin')drawPixelCoin(x,[120,240,360][o.lane],o.y);else drawPixelRock(x,[120,240,360][o.lane],o.y)});drawPixelCar(x,[120,240,360][d.lane],490,1.05);const sc=document.getElementById('driveScore');if(sc)sc.textContent=d.score;if(!d.over)driveFrame=requestAnimationFrame(frame);else renderZmc()}driveFrame=requestAnimationFrame(frame)}
+document.addEventListener('keydown',ev=>{if(!driveState||driveState.over)return;if(ev.key==='ArrowLeft'||ev.key.toLowerCase()==='a')driveMove(-1);if(ev.key==='ArrowRight'||ev.key.toLowerCase()==='d')driveMove(1)});
+
+const zumiChatHistory=[];
+function addZumiMessage(text,who){
+  const box=document.getElementById('chatMessages');if(!box)return;
+  const item=document.createElement('div');item.className=who==='user'?'user-message':'zumi-message';
+  item.textContent=text;box.appendChild(item);box.scrollTop=box.scrollHeight;
+}
+function makeZumiReply(raw){
+  const t=raw.toLowerCase().trim();
+  const name=state.name||'игрок';
+  const active=getActiveZumi();
+  if(/^(привет|здравствуй|хай|ку|доброе)/i.test(t)) return ['Привет, '+name+'! Что сегодня будем делать в ZUMO?','О, привет! Как настроение? Можем обсудить игру или просто поболтать.','Здорово! Я на связи 🍋 Чем займёмся?'][Math.floor(Math.random()*3)];
+  if(/как дела|как ты|что нового/.test(t)) return 'У меня всё отлично — слежу за твоими успехами в ZUMO. А у тебя как дела?';
+  if(/кто ты|ты кто|что ты умеешь/.test(t)) return 'Я твой Zumi-помощник. Могу подсказать по играм, ZMC, магазину, кошельку и картам. А ещё могу просто поддержать разговор.';
+  if(/паркур|уровен|parkour/.test(t)) return 'В ZUMO PARKOUR проходи 200 уровней. После сотого уровня препятствия становятся особенно сложными. Твой лучший уровень показывается в рейтинге.';
+  if(/апгрейд|upgrade|улучшен/.test(t)) return 'В ZUMO UPGRADE можно рискнуть предметом из маркета и ZMC, чтобы получить более редкий предмет. Шансы намеренно очень низкие.';
+  if(/кредит|заём|займ/.test(t)) return 'В ZUMOBANK можно выбрать сумму кредита. Срок зависит от суммы: чем больше кредит, тем больше дней на возврат. Перед подтверждением обязательно проверь итоговую сумму с комиссией.';
+  if(/пополни|пополнен|баланс карты|карта/.test(t)) return 'Пополнение карты — игровая операция: ZMC списываются из кошелька и зачисляются на карту. Если средств не хватает, операция должна отклониться без изменения баланса.';
+  if(/zmc|монет|заработ|валют/.test(t)) return 'ZMC — внутриигровая валюта ZUMO. Её можно получать в играх и тратить в системном магазине. Реальных платежей здесь нет.';
+  if(/магаз|купить|скидк|кошел|предмет/.test(t)) return 'В ZUMO MARKET товары продаёт система ZUMO. Покупки проходят за ZMC, а специальные предложения обновляются раз в три дня.';
+  if(/рейтинг|elo|побед|поражен/.test(t)) return 'За победу начисляется +5 ELO, за поражение снимается −8 ELO. Сейчас рейтинг хранится локально и не является общей таблицей всех игроков.';
+  if(/спасибо|спс|благодар/.test(t)) return ['Всегда пожалуйста! 🍋','Обращайся, для этого я и здесь!','Рад помочь. Что ещё разберём?'][Math.floor(Math.random()*3)];
+  if(/скучно|грустно|плохо|устал/.test(t)) return 'Понимаю. Иногда полезно сделать паузу. Можем спокойно поболтать или придумать что-нибудь интересное для ZUMO.';
+  if(/помоги|не работает|ошибк|баг/.test(t)) return 'Давай разберёмся. Напиши, в каком разделе это произошло и что именно ты нажал. Если можешь, приложи скриншот — так я точнее пойму проблему.';
+  if(t.endsWith('?')) return 'Интересный вопрос! В моём локальном режиме я пока знаю не всё. Могу точно помочь с играми, ZMC, рейтингом, магазином и игровым банком. Спроси об одном из этих разделов — постараюсь подсказать.';
+  return ['Понял тебя. Расскажешь чуть подробнее?','Хм, давай разберём это вместе. Что именно ты имеешь в виду?','Я тебя понял. Можешь привести пример?','Интересно! А что ты сам об этом думаешь?'][Math.floor(Math.random()*4)];
+}
+function sendZumiMessage(ev){
+  ev.preventDefault();const input=document.getElementById('zumiChatInput');if(!input)return;
+  const value=input.value.trim();if(!value)return;
+  addZumiMessage(value,'user');zumiChatHistory.push({role:'user',text:value});input.value='';
+  const reply=makeZumiReply(value);addZumiMessage(reply,'zumi');zumiChatHistory.push({role:'zumi',text:reply});
+}
+function nextChatQuestion(){ }
+function showBankActions(){document.getElementById('bankActions').style.display='block';renderBank()}
+function loanTerms(amount){if(amount<=1000)return 7;if(amount<=3000)return 14;if(amount<=5000)return 21;if(amount<=10000)return 30;if(amount<=20000)return 45;return 60}
+function showCreditForm(){if(state.activeLoan&&state.activeLoan.remaining>0){alert('Сначала погаси текущий кредит.');return}document.getElementById('creditForm').style.display='block';previewLoan()}
+function previewLoan(){const input=document.getElementById('loanAmount');const out=document.getElementById('loanPreview');if(!input||!out)return;const amount=Math.floor(Number(input.value));if(!Number.isFinite(amount)||amount<100||amount>50000){out.textContent='Допустимая сумма: от 100 до 50 000 ZMC.';return}const days=loanTerms(amount),total=Math.ceil(amount*1.08);out.textContent=`Срок: ${days} дней · Возврат: ${total.toLocaleString('ru-RU')} ZMC (сумма + 8% игровой комиссии).`;}
+function takeLoan(){if(state.activeLoan&&state.activeLoan.remaining>0){alert('У тебя уже есть непогашенный кредит.');return}const input=document.getElementById('loanAmount');const amount=Math.floor(Number(input&&input.value));if(!Number.isInteger(amount)||amount<100||amount>50000){alert('Введи сумму от 100 до 50 000 ZMC.');return}const days=loanTerms(amount),total=Math.ceil(amount*1.08),now=Date.now();state.bankBalance+=amount;state.activeLoan={principal:amount,total,remaining:total,days,issuedAt:now,dueAt:now+days*86400000};state.bankHistory.unshift({msg:`Кредит получен: ${amount} ZMC · срок ${days} дн. · к возврату ${total} ZMC`,date:new Date(now).toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);save();document.getElementById('creditForm').style.display='none';document.getElementById('bankActionResult').textContent='Кредит оформлен. Деньги зачислены на карту, долг отображается ниже.';renderBank()}
+function repayLoan(){const loan=state.activeLoan;if(!loan||loan.remaining<=0)return;if(state.bankBalance<loan.remaining){alert('На карте недостаточно ZMC для полного погашения.');return}state.bankBalance-=loan.remaining;state.bankHistory.unshift({msg:`Кредит погашен: ${loan.remaining} ZMC`,date:new Date().toLocaleString('ru-RU')});loan.remaining=0;loan.paidAt=Date.now();save();renderBank()}
+function showTransferNotice(){const m=document.getElementById('transferComingSoon');if(m)m.style.display='flex'}
+function hideTransferNotice(){const m=document.getElementById('transferComingSoon');if(m)m.style.display='none'}
+function bankAction(kind){if(kind==='transfer'){showTransferNotice();return}const labels={transfer:'Перевод на ZMC-кошелёк',pay:'Игровая оплата',topup:'Пополнение карты'};if(kind==='credit'){showCreditForm();return}let amount=Number(prompt(labels[kind]+': введи сумму ZMC'));if(!Number.isSafeInteger(amount)||amount<=0){alert('Введи целое положительное число.');return}let msg='';if(kind==='topup'){if(state.zmc<amount){alert('Недостаточно ZMC в кошельке. Пополнение не выполнено.');return}state.zmc-=amount;state.bankBalance+=amount;msg='Пополнение карты: +'+amount+' ZMC'}else{if(state.bankBalance<amount){alert('Недостаточно средств на карте. Операция отменена.');return}state.bankBalance-=amount;if(kind==='transfer')state.zmc+=amount;msg=(kind==='pay'?'Игровая оплата: ':'Перевод на ZMC-кошелёк: ')+amount+' ZMC'}state.bankHistory.unshift({msg,date:new Date().toLocaleString('ru-RU')});state.bankHistory=state.bankHistory.slice(0,30);save();renderBank();renderZmc();document.getElementById('bankActionResult').textContent=msg}
+function renderBank(){ensureWalletCards();const active=state.walletCards.find(c=>c.uid===state.activeBankCardUid)||state.walletCards[0],activeItem=cards.find(x=>x.id===active.cardId)||cards[0];const cardNumber=document.getElementById('bankCardNumber');if(cardNumber)cardNumber.textContent=active.number;const visual=document.getElementById('bankCardVisual');if(visual){visual.className='card-art '+activeItem.style+' bank-card-art';visual.innerHTML=`<span>ZUMOBANK · GAME ONLY</span><strong>${esc(activeItem.name)}</strong><span>${esc(active.number)}</span>`;const attachedNftId=state.cardNftAttachments[active.uid]||state.equippedCardNft;const nft=nftCatalog.find(x=>x.id===attachedNftId);if(nft){const badge=document.createElement('div');badge.className='bank-card-nft';badge.title='NFT: '+nft.name;badge.innerHTML=nftVisual(nft);visual.appendChild(badge);}}const picker=document.getElementById('activeBankCardSelect');if(picker){picker.innerHTML=state.walletCards.map(c=>{const x=cards.find(y=>y.id===c.cardId)||cards[0];return `<option value="${c.uid}" ${c.uid===active.uid?'selected':''}>${esc(x.name)} · ${esc(c.number.slice(-4))}</option>`}).join('');}const cardLabel=document.getElementById('bankCardLabel');if(cardLabel)cardLabel.textContent=activeItem.name+' · '+active.number.slice(-4);const perk=document.getElementById('bankCardPerk');if(perk){const discount=getPurchaseDiscount();perk.textContent=active.cardId==='cashback-card'?'Cashback Card: 7% скидки после комиссии 3%. '+(state.walletSkin==='wallet-cashback'&&state.walletZumi&&hasZumi(state.walletZumi)?'С Cashback Wallet и Zumi общая скидка 12%.':''):'Скидка при покупках: '+discount+'%.';}const b=document.getElementById('bankBalance');if(b)b.textContent=state.bankBalance+' ZMC';const h=document.getElementById('bankHistory');if(h)h.innerHTML=state.bankHistory.length?state.bankHistory.map(x=>`<div class="item"><b>${esc(x.msg)}</b><div class="muted">${esc(x.date)}</div></div>`).join(''):'Операций пока нет.';const loanBox=document.getElementById('loanStatus');if(loanBox){const l=state.activeLoan;loanBox.innerHTML=l&&l.remaining>0?`<div class="item"><b>Активный кредит</b><p class="muted">Осталось вернуть: <b>${l.remaining.toLocaleString('ru-RU')} ZMC</b><br>Срок: ${l.days} дней · дата оформления: ${new Date(l.issuedAt).toLocaleDateString('ru-RU')} · погасить до: ${new Date(l.dueAt).toLocaleDateString('ru-RU')}</p><button class="action" onclick="repayLoan()">Погасить кредит</button></div>`:l?'<div class="item">Кредит погашен. Новые кредиты доступны.</div>':''}}
+ const botOfferData=[
+ {name:'Premium Prism Wallet',price:4000,kind:'wallet',id:'wallet-prism',desc:'Премиальный переливающийся кошелёк. После покупки его можно надеть в категории «Кошельки».'},
+ {name:'Elite Metal Wallet',price:2800,kind:'wallet',id:'wallet-elite',desc:'Металлический кошелёк ZUMO с премиальным оформлением. После покупки его можно надеть в категории «Кошельки».'},
+ {name:'ZUMOBANK Cashback',price:5000,kind:'cashback',id:'cashback-card',desc:'Специальная банковская карта. После покупки появится во вкладке «ZUMOBANK», где её можно выбрать.'},
+ {name:'Mega-Zumi',price:15000,kind:'zumi',id:'mega-zumi',desc:'Особый коллекционный спутник Mega. После покупки доступен для активации и привязки к кошельку.'},
+ {name:'Legendary Zumi',price:10000,kind:'zumi',id:'legend-zumi',desc:'Легендарный спутник. После покупки его можно активировать в коллекции ZUMI.'},
+ {name:'Epic Zumi',price:6000,kind:'zumi',id:'epic-zumi',desc:'Эпический спутник. После покупки его можно активировать в коллекции ZUMI.'},
+ {name:'Rare Zumi',price:3000,kind:'zumi',id:'rare-zumi',desc:'Редкий спутник. После покупки его можно активировать в коллекции ZUMI.'},
+ {name:'Wallet +5 Slots',price:8000,kind:'slots',id:'wallet-slots',desc:'Улучшение кошелька: добавляет пять дополнительных мест для банковских карт. Применяется сразу после покупки; повторная покупка добавляет ещё пять мест.'}
+ ];
+ function offerVisual(o){
+   if(o.kind==='wallet'){const w=wallets.find(x=>x.id===o.id);return `<div class="wallet-art ${w?w.style:'elite'}">ZUMO</div>`}
+   if(o.kind==='cashback'){const c=cards.find(x=>x.id==='cashback-card');return `<div class="card-art ${c.style}" style="border:2px solid #fff"><span>ZUMOBANK</span><strong>Cashback</strong><span>•••• 0000</span></div>`}
+   if(o.kind==='zumi'){const z=zumis.find(x=>x.id===o.id);return mascot(z?z.color:'green','large')}
+   return `<div class="wallet-art elite" style="width:150px"><span style="position:absolute;left:18px;top:8px;font-size:10px">ZUMO WALLET</span><div style="position:absolute;right:13px;top:16px;display:flex;gap:2px">${[1,2,3,4,5].map((n)=>`<span style="width:19px;height:29px;border:2px solid #fff;border-radius:4px;background:linear-gradient(145deg,#d9e7d0,#52694b);display:block;transform:translateY(${n%2?'-5px':'0'})"></span>`).join('')}</div></div>`;
+ }
+ function renderBotMarket(){
+   const root=document.getElementById('botMarket');if(!root)return;
+   const cycle=Math.floor(Date.now()/259200000),discount=[10,20,30,50][cycle%4];
+   root.innerHTML=`<div class="row"><div><span class="tag">ОТ ZUMO</span><h2 style="margin:10px 0 4px">Предложения ZUMO</h2><p class="muted">Акции обновляются каждые 3 дня · скидка этого цикла ${discount}%</p></div><span class="tag">−${discount}%</span></div><div class="product-grid">${botOfferData.map(o=>{const price=Math.floor(o.price*(100-discount)/100);const count=o.id==='wallet-slots'?Number(state.walletSlotUpgrades||0):0;const owned=o.id==='wallet-slots'?false:((state.botPurchases||[]).includes(o.id)||state.owned.includes(o.id)||(o.id==='cashback-card'&&state.owned.includes('cashback-card')));return `<div class="product-card" onclick="openBotOffer('${o.id}')"><div class="product-visual">${offerVisual(o)}</div><span class="tag">ОТ ZUMO</span><b style="display:block;margin-top:8px">${o.name}</b><p class="muted" style="font-size:12px;min-height:54px">${o.desc}</p><div><s class="muted">${o.price.toLocaleString('ru-RU')} ZMC</s><div style="color:var(--lime);font-weight:950;font-size:19px">${price.toLocaleString('ru-RU')} ZMC</div><small class="muted">−${discount}%${o.id==='wallet-slots'?' · куплено улучшений: '+count:''}</small></div><button class="action" style="width:100%;margin-top:10px" onclick="event.stopPropagation();openBotOffer('${o.id}')">${owned?'Куплено · Подробнее':'Подробнее'}</button></div>`}).join('')}</div><div id="botOfferDetail"></div>`;
+ }
+ function openBotOffer(id){
+   const o=botOfferData.find(x=>x.id===id);if(!o)return;
+   const discount=[10,20,30,50][Math.floor(Date.now()/259200000)%4],price=Math.floor(o.price*(100-discount)/100);
+   const owned=o.id==='wallet-slots'?false:((state.botPurchases||[]).includes(o.id)||state.owned.includes(o.id)||(o.id==='cashback-card'&&state.owned.includes('cashback-card')));
+   const d=document.getElementById('botOfferDetail');if(!d)return;
+   d.innerHTML=`<div class="product-detail"><div class="row"><span class="tag">ПРЕДМЕТ ОТ ZUMO</span><button class="secondary" onclick="document.getElementById('botOfferDetail').innerHTML=''">Закрыть ✕</button></div><div class="detail-art">${offerVisual(o)}</div><h2>${o.name}</h2><p class="muted">${o.desc}</p><div class="row"><div><s class="muted">${o.price.toLocaleString('ru-RU')} ZMC</s><div style="color:var(--lime);font-size:22px;font-weight:950">${price.toLocaleString('ru-RU')} ZMC</div></div><span class="tag">−${discount}%</span></div><div class="detail-actions">${owned?`<button class="action" onclick="applyBotOffer('${o.id}')">Применить / открыть</button>`:`<button class="action" onclick="buyBotOffer('${o.id}',${price})">Купить за ${price.toLocaleString('ru-RU')} ZMC</button>`}</div></div>`;
+   d.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ function buyBotOffer(id,price){
+   const o=botOfferData.find(x=>x.id===id);if(!o)return;
+   if(o.kind!=='slots'&&((state.botPurchases||[]).includes(id)||(o.kind==='wallet'&&state.owned.includes(id))||(o.kind==='cashback'&&state.owned.includes('cashback-card')))){alert('Этот товар уже куплен.');return}
+   if(Number(state.bankBalance||0)<price){alert('Недостаточно ZMC на игровой карте.');return}
+   state.bankBalance=Number(state.bankBalance||0)-price;state.zmc=Math.max(0,Number(state.zmc||0)-price);
+   if(!Array.isArray(state.botPurchases))state.botPurchases=[];
+   if(o.kind==='slots'){
+     state.walletSlotsBonus=Number(state.walletSlotsBonus||0)+5;
+     state.walletSlotUpgrades=Number(state.walletSlotUpgrades||0)+1;
+   }else{
+     state.botPurchases.push(id);
+     if(!Array.isArray(state.owned))state.owned=[];
+     if(!state.owned.includes(id))state.owned.push(id);
+     if(o.kind==='wallet'){
+       if(!state.owned.includes(id))state.owned.push(id);
+       state.walletSkin=id;
+     }else if(o.kind==='cashback'){
+       if(!state.owned.includes('cashback-card'))state.owned.push('cashback-card');
+     }else if(o.kind==='zumi'){
+       if(!Array.isArray(state.zumiOwned))state.zumiOwned=[];
+       if(!state.zumiOwned.includes(id))state.zumiOwned.push(id);
+     }
+   }
+   save();renderBotMarket();renderZmc();renderWalletPreview();renderWalletManagerIfOpen();
+   alert(o.kind==='slots'?'Улучшение применено: кошелёк получил +5 мест для карт.':'Покупка оформлена. Предмет добавлен в соответствующую категорию.');
+   if(o.kind==='slots'){openBotOffer(id)}else{openBotOffer(id)}
+ }
+ function applyBotOffer(id){
+   const o=botOfferData.find(x=>x.id===id);if(!o)return;
+   if(o.kind==='slots'){alert('Улучшение уже применено автоматически. Дополнительные места: '+(5+Number(state.walletSlotsBonus||0))+'.');return}
+   if(!(state.botPurchases||[]).includes(id)){alert('Сначала приобрети предмет.');return}
+   if(o.kind==='wallet'){showPage('shop');setShopTab('wallets');openProduct('wallets',id);return}
+   if(o.kind==='cashback'){showPage('shop');setShopTab('cards');openProduct('cards','cashback-card');return}
+   if(o.kind==='zumi'){showPage('shop');setShopTab('zumi');openZumi(id);return}
+ }
+
+// Seasonal snowfall is decorative and does not block interface interaction.
+(function initNewYearSnow(){
+ const root=document.getElementById('newyearSnow');if(!root)return;
+ for(let i=0;i<28;i++){const flake=document.createElement('i');flake.textContent=i%4===0?'❄':'•';flake.style.left=(Math.random()*100)+'%';flake.style.animationDuration=(9+Math.random()*13)+'s';flake.style.animationDelay=(-Math.random()*18)+'s';flake.style.fontSize=(9+Math.random()*12)+'px';root.appendChild(flake)}
+})();
+
+render();
+renderZmc();
+renderBank();
+nextChatQuestion();
+try {
+  setShopTab("wallets");
+  renderMarket();
+} catch (error) {
+  const root = document.getElementById('shopCatalog');
+  if (root) root.innerHTML = '<div class="empty">Каталог временно не загрузился. Открой раздел заново.</div>';
+  console.error('ZUMO Market init error:', error);
+}
+window.addEventListener('storage',event=>{
+  if(event.key===KEY && event.newValue){
+    try{state=JSON.parse(event.newValue);render()}catch(error){}
+  }
+});
+</script>
+</body>
+</html>
